@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>04:00 牛肉麵 — 別吵醒任何人</title>
+<meta name="description" content="半夜四點的廚房小遊戲：顧火、撈麵、擺料，撐住眼皮，別吵醒室友。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0d151f;
+  --night-2:#17242f;
+  --hood:#e7f0f4;
+  --flame:#4fb7f0;
+  --broth:#e3a138;
+  --bowl:#c6382d;
+  --scallion:#86be5b;
+  --dim:#6d8497;
+  --led:#ff6b4a;
+  --ui: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --mono: "Share Tech Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--night);
+  color:var(--hood);
+  font-family:var(--ui);
+  overflow:hidden;
+  user-select:none;
+}
+/* 抽油煙機的燈：從上方打下來的一道冷光 */
+.room{
+  position:fixed;inset:0;
+  background:
+    radial-gradient(120% 65% at 50% -12%, rgba(231,240,244,.16), transparent 60%),
+    radial-gradient(80% 50% at 50% 108%, rgba(227,161,56,.10), transparent 70%),
+    linear-gradient(180deg,var(--night-2),var(--night) 60%);
+}
+/* 室友房門的縫：噪音越高，光越亮 */
+.door{
+  position:fixed;top:0;right:0;width:10px;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,214,140,.9));
+  opacity:0;transition:opacity .25s;pointer-events:none;
+}
+.wrap{
+  position:relative;height:100%;
+  max-width:520px;margin:0 auto;
+  padding:max(12px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;
+  filter:blur(0px);
+}
+
+/* ── HUD：電子鐘就是計時器 ── */
+.hud{display:flex;align-items:flex-end;gap:14px;padding-top:6px}
+.clock{font-family:var(--mono);font-size:40px;line-height:.9;color:var(--led);
+  text-shadow:0 0 18px rgba(255,107,74,.45);letter-spacing:2px}
+.clock small{display:block;font-family:var(--ui);font-size:10px;letter-spacing:.28em;
+  color:var(--dim);text-shadow:none;margin-top:6px}
+.meters{flex:1;display:flex;flex-direction:column;gap:8px;padding-bottom:6px}
+.meter{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.2em;color:var(--dim)}
+.meter .bar{flex:1;height:6px;background:#0a1017;border-radius:99px;overflow:hidden}
+.meter .fill{height:100%;width:0%;border-radius:99px;transition:width .12s linear}
+.meter .val{font-family:var(--mono);font-size:11px;color:var(--dim);width:26px;text-align:right}
+#sleepFill{background:linear-gradient(90deg,#3f5b78,#8f7bd6)}
+#noiseFill{background:linear-gradient(90deg,#3f5b78,var(--led))}
+
+/* ── 場景 ── */
+.scene{flex:1;display:none;flex-direction:column;justify-content:center;gap:22px;text-align:center}
+.scene.is-on{display:flex}
+h1{font-size:clamp(38px,13vw,62px);font-weight:900;line-height:.94;margin:0;letter-spacing:-.02em}
+h1 em{font-style:normal;display:block;color:var(--broth)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--flame)}
+.lede{margin:0 auto;max-width:24em;font-size:14px;line-height:1.9;color:#a9bcc9}
+.stagename{font-size:11px;letter-spacing:.3em;color:var(--dim)}
+h2{font-size:26px;font-weight:900;margin:0}
+.hint{font-size:13px;color:#a9bcc9;min-height:1.6em;line-height:1.6}
+
+.btn{
+  font-family:var(--ui);font-weight:900;font-size:17px;
+  padding:16px 26px;border:0;border-radius:2px;
+  background:var(--broth);color:#231303;cursor:pointer;
+  letter-spacing:.06em;
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--hood);box-shadow:inset 0 0 0 1px #33475a;font-weight:500;font-size:14px}
+.btn:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
+.actions{display:flex;flex-direction:column;gap:10px;align-items:center}
+
+/* ── 關卡一：顧火 ── */
+.stove{display:flex;justify-content:center;align-items:flex-end;gap:26px;height:230px}
+.gauge{position:relative;width:26px;height:200px;background:#0a1017;border-radius:99px;overflow:hidden}
+.gauge .zone{position:absolute;left:0;right:0;background:rgba(134,190,91,.32);
+  box-shadow:inset 0 0 0 1px rgba(134,190,91,.7)}
+.gauge .needle{position:absolute;left:-5px;right:-5px;height:3px;background:var(--hood);
+  box-shadow:0 0 10px rgba(231,240,244,.8)}
+.pot{position:relative;width:132px}
+.pot .body{height:74px;background:linear-gradient(180deg,#8a9aa6,#4a5b68);border-radius:0 0 14px 14px}
+.pot .broth{position:absolute;left:8px;right:8px;top:6px;height:10px;background:var(--broth);
+  border-radius:99px;filter:blur(1px);opacity:.9}
+.flame{display:flex;justify-content:center;gap:5px;height:34px;align-items:flex-end;margin-top:-2px}
+.flame i{display:block;width:9px;background:linear-gradient(180deg,rgba(79,183,240,0),var(--flame));
+  border-radius:99px 99px 3px 3px;height:6px;transition:height .1s}
+.heatbar{width:200px;height:8px;margin:0 auto;background:#0a1017;border-radius:99px;overflow:hidden}
+.heatbar i{display:block;height:100%;width:0%;background:var(--broth)}
+
+/* ── 關卡二：撈麵 ── */
+.track{position:relative;width:100%;height:52px;background:#0a1017;border-radius:2px;overflow:hidden}
+.track .zone{position:absolute;top:0;bottom:0;background:rgba(227,161,56,.28);
+  box-shadow:inset 0 0 0 1px rgba(227,161,56,.8)}
+.track .mark{position:absolute;top:0;bottom:0;width:4px;background:var(--hood);
+  box-shadow:0 0 12px rgba(231,240,244,.9)}
+.rounds{display:flex;gap:6px;justify-content:center}
+.rounds i{width:26px;height:3px;background:#2a3b4b;display:block}
+.rounds i.on{background:var(--scallion)}
+
+/* ── 關卡三：擺料 ── */
+.field{position:relative;flex:1;min-height:300px;overflow:hidden;border-radius:2px}
+.item{position:absolute;transform:translate(-50%,-50%);padding:9px 12px;border-radius:2px;
+  font-size:14px;font-weight:900;white-space:nowrap;cursor:pointer;
+  background:#22323f;color:var(--hood);box-shadow:inset 0 0 0 1px #3b4f60}
+.item.good{background:#2c3a2a;box-shadow:inset 0 0 0 1px var(--scallion)}
+.item.bad{background:#3a2622;box-shadow:inset 0 0 0 1px var(--led)}
+.counter{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.14em}
+.pop{position:absolute;transform:translate(-50%,-50%);font-family:var(--mono);font-size:13px;
+  pointer-events:none;animation:pop .6s ease-out forwards}
+@keyframes pop{to{opacity:0;transform:translate(-50%,-190%)}}
+
+/* ── 眼皮 ── */
+.lids{position:fixed;inset:0;pointer-events:none;z-index:30;display:none}
+.lids.is-on{display:block;pointer-events:auto}
+.lid{position:absolute;left:0;right:0;height:0;background:#05090d}
+.lid.top{top:0;box-shadow:0 10px 26px rgba(0,0,0,.9)}
+.lid.bot{bottom:0;box-shadow:0 -10px 26px rgba(0,0,0,.9)}
+.wake{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-weight:900;font-size:22px;letter-spacing:.4em;color:var(--led);
+  animation:blink .55s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ── 結果 ── */
+.bowlart{width:190px;height:150px;margin:0 auto;display:block}
+.steam{animation:rise 3.4s ease-in-out infinite}
+.steam:nth-of-type(2){animation-delay:.9s}
+.steam:nth-of-type(3){animation-delay:1.8s}
+@keyframes rise{0%{opacity:0;transform:translateY(6px)}40%{opacity:.55}100%{opacity:0;transform:translateY(-16px)}}
+.total{font-family:var(--mono);font-size:64px;line-height:1;color:var(--broth)}
+.total span{font-size:18px;color:var(--dim)}
+.title-earned{font-size:22px;font-weight:900}
+.breakdown{display:flex;justify-content:center;gap:20px;font-size:11px;letter-spacing:.16em;color:var(--dim)}
+.breakdown b{display:block;font-family:var(--mono);font-size:20px;color:var(--hood);font-weight:400;letter-spacing:0}
+.said{font-size:13px;color:#a9bcc9;line-height:1.8;max-width:22em;margin:0 auto}
+.foot{font-size:10px;letter-spacing:.2em;color:#3f5568;text-align:center;padding-top:10px}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="room"></div>
+<div class="door" id="door"></div>
+
+<div class="wrap" id="wrap">
+  <div class="hud">
+    <div class="clock" id="clock">04:00<small>廚房</small></div>
+    <div class="meters">
+      <div class="meter"><span>睡意</span><span class="bar"><span class="fill" id="sleepFill"></span></span><span class="val" id="sleepVal">0</span></div>
+      <div class="meter"><span>噪音</span><span class="bar"><span class="fill" id="noiseFill"></span></span><span class="val" id="noiseVal">0</span></div>
+    </div>
+  </div>
+
+  <!-- 標題 -->
+  <section class="scene is-on" id="sc-title">
+    <div>
+      <p class="kicker">04:00 · 全家都在睡</p>
+      <h1>牛肉麵<em>別吵醒任何人</em></h1>
+    </div>
+    <p class="lede">湯還在冰箱、麵剩最後一把、眼皮重得像鐵捲門。<br>顧好火、撈起麵、擺上料，然後撐著別睡著。</p>
+    <div class="actions">
+      <button class="btn" id="startBtn">開火</button>
+      <p class="hint">點畫面或按空白鍵操作。眼皮要闔上時，馬上點一下。</p>
+    </div>
+  </section>
+
+  <!-- 關卡一 -->
+  <section class="scene" id="sc-soup">
+    <div>
+      <p class="stagename">第一步</p>
+      <h2>把湯熱到剛好</h2>
+    </div>
+    <div class="stove">
+      <div class="gauge"><span class="zone" id="soupZone"></span><span class="needle" id="soupNeedle"></span></div>
+      <div>
+        <div class="pot"><span class="broth"></span><div class="body"></div></div>
+        <div class="flame" id="flame"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="heatbar"><i id="heatFill"></i></div>
+    <div class="actions">
+      <button class="btn" id="holdBtn">按住開火</button>
+      <p class="hint" id="soupHint">把白線壓在綠色區間裡。滾出來會噴、會吵。</p>
+    </div>
+  </section>
+
+  <!-- 關卡二 -->
+  <section class="scene" id="sc-noodle">
+    <div>
+      <p class="stagename">第二步</p>
+      <h2>三把麵，撈準時間</h2>
+    </div>
+    <div class="track"><span class="zone" id="nZone"></span><span class="mark" id="nMark"></span></div>
+    <div class="rounds" id="nRounds"><i></i><i></i><i></i></div>
+    <div class="actions">
+      <button class="btn" id="scoopBtn">撈起來</button>
+      <p class="hint" id="nHint">白線進到琥珀色區間時撈。太早生、太晚爛。</p>
+    </div>
+  </section>
+
+  <!-- 關卡三 -->
+  <section class="scene" id="sc-topping">
+    <div>
+      <p class="stagename">第三步</p>
+      <h2>接住能吃的東西</h2>
+    </div>
+    <div class="field" id="field"></div>
+    <p class="counter" id="tCount">接到 0 · 掉了 0</p>
+    <p class="hint">點食材放進碗裡。別碰不是食物的東西，也別讓東西掉到地上。</p>
+  </section>
+
+  <!-- 結果 -->
+  <section class="scene" id="sc-result">
+    <svg class="bowlart" viewBox="0 0 190 150" aria-hidden="true">
+      <g fill="none" stroke="#e7f0f4" stroke-width="2" stroke-linecap="round" opacity=".5">
+        <path class="steam" d="M72 34c-7-8 6-12-1-21"/>
+        <path class="steam" d="M95 28c-7-9 6-13-1-22"/>
+        <path class="steam" d="M118 34c-7-8 6-12-1-21"/>
+      </g>
+      <path d="M28 62h134l-13 52a26 26 0 0 1-25 20H66a26 26 0 0 1-25-20z" fill="#e9edef"/>
+      <path d="M36 92h118l-5 22a26 26 0 0 1-25 20H66a26 26 0 0 1-25-20z" fill="#c6382d"/>
+      <ellipse cx="95" cy="62" rx="67" ry="11" fill="#e3a138"/>
+      <g stroke="#f6e3bd" stroke-width="2.4" fill="none" stroke-linecap="round">
+        <path d="M64 60c8-5 14 4 22-1s14 4 22-1"/>
+        <path d="M58 66c8-5 14 4 22-1s14 4 22-1"/>
+      </g>
+      <rect x="104" y="53" width="26" height="11" rx="3" fill="#7d3b26"/>
+      <rect x="112" y="60" width="22" height="9" rx="3" fill="#5f2c1d"/>
+      <g fill="#86be5b"><circle cx="52" cy="60" r="3"/><circle cx="72" cy="55" r="2.6"/><circle cx="88" cy="66" r="2.6"/><circle cx="138" cy="61" r="3"/></g>
+    </svg>
+    <div>
+      <div class="total"><span id="rTotal">0</span><span> / 100</span></div>
+      <p class="title-earned" id="rTitle">—</p>
+    </div>
+    <div class="breakdown">
+      <div>湯<b id="rSoup">0</b></div><div>麵<b id="rNoodle">0</b></div><div>料<b id="rTop">0</b></div>
+    </div>
+    <p class="said" id="rSaid"></p>
+    <div class="actions">
+      <button class="btn" id="againBtn">再煮一碗</button>
+      <button class="btn ghost" id="copyBtn">複製戰績</button>
+    </div>
+  </section>
+
+  <p class="foot" id="foot">按住 = 空白鍵</p>
+</div>
+
+<div class="lids" id="lids">
+  <div class="lid top" id="lidTop"></div>
+  <div class="lid bot" id="lidBot"></div>
+  <p class="wake">撐住</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => v < a ? a : v > b ? b : v;
+
+const el = {
+  wrap:$('wrap'), door:$('door'), clock:$('clock'),
+  sleepFill:$('sleepFill'), sleepVal:$('sleepVal'),
+  noiseFill:$('noiseFill'), noiseVal:$('noiseVal'),
+  soupZone:$('soupZone'), soupNeedle:$('soupNeedle'), flame:$('flame'),
+  heatFill:$('heatFill'), holdBtn:$('holdBtn'), soupHint:$('soupHint'),
+  nZone:$('nZone'), nMark:$('nMark'), nRounds:$('nRounds'), nHint:$('nHint'), scoopBtn:$('scoopBtn'),
+  field:$('field'), tCount:$('tCount'),
+  lids:$('lids'), lidTop:$('lidTop'), lidBot:$('lidBot'),
+  foot:$('foot')
+};
+const scenes = {
+  title:$('sc-title'), soup:$('sc-soup'), noodle:$('sc-noodle'),
+  topping:$('sc-topping'), result:$('sc-result')
+};
+
+const GOOD = ['牛腱心','半筋半肉','燙青江菜','蔥花','酸菜','滷蛋'];
+const BAD  = ['洗碗精','蟑螂','涼掉的珍奶','昨天的滷汁'];
+
+let S = null;
+function fresh(){
+  return {
+    playing:false, ended:false, scene:'title', stage:null,
+    elapsed:0, sleep:0, noise:0,
+    lid:{on:false, p:0}, saves:0,
+    soup:{temp:0, heat:0, holding:false, spill:0, cd:0},
+    noodle:{round:0, x:0, dir:1, speed:.85, zc:.5, zw:.11, results:[], live:false},
+    top:{items:[], spawn:.4, caught:0, missed:0, wrong:0, left:15, id:0},
+    score:{soup:0, noodle:0, top:0}
+  };
+}
+
+function show(name){
+  S.scene = name;
+  for (const k in scenes) scenes[k].classList.toggle('is-on', k === name);
+  el.foot.textContent = name === 'soup' ? '按住 = 空白鍵' :
+    name === 'noodle' ? '撈起來 = 空白鍵' :
+    name === 'topping' ? '點食材' : '按住 = 空白鍵';
+}
+
+/* ── 眼皮 ── */
+function lidTick(dt){
+  if (!S.lid.on){
+    if (S.sleep >= 72){ S.lid.on = true; S.lid.p = 0; el.lids.classList.add('is-on'); }
+    return;
+  }
+  S.lid.p += dt / 2.3;
+  const h = S.lid.p * 52;
+  el.lidTop.style.height = h + 'vh';
+  el.lidBot.style.height = h + 'vh';
+  if (S.lid.p >= 1) gameOver('sleep');
+}
+function wakeUp(){
+  if (!S.lid.on) return true;
+  S.lid.on = false; S.lid.p = 0; S.saves++; S.sleep = 16;
+  el.lids.classList.remove('is-on');
+  el.lidTop.style.height = '0'; el.lidBot.style.height = '0';
+  return false;
+}
+
+/* ── 噪音 ── */
+function addNoise(n){
+  S.noise = clamp(S.noise + n, 0, 100);
+  if (S.noise >= 100) gameOver('noise');
+}
+
+/* ── 關卡一 ── */
+function soupStart(){
+  S.stage = 'soup'; show('soup');
+  el.soupZone.style.bottom = '58%';
+  el.soupZone.style.height = '22%';
+}
+function soupTick(dt){
+  const s = S.soup;
+  s.temp = clamp(s.temp + (s.holding ? 33 : -21) * dt, 0, 100);
+  if (s.temp > 58 && s.temp < 80) s.heat = clamp(s.heat + 21 * dt, 0, 100);
+  s.cd -= dt;
+  if (s.temp > 95 && s.cd <= 0){
+    s.cd = 1.1; s.spill++; s.temp = 66;
+    addNoise(22);
+    el.soupHint.textContent = '湯滾出來了，爐子在叫。';
+    if (!S.playing) return;
+  }
+  el.soupNeedle.style.bottom = s.temp + '%';
+  el.heatFill.style.width = s.heat + '%';
+  const fh = 6 + (s.holding ? 22 : 0);
+  for (const f of el.flame.children) f.style.height = (fh + Math.random() * 8) + 'px';
+  if (s.heat >= 100){
+    S.score.soup = clamp(100 - s.spill * 16, 0, 100);
+    noodleStart();
+  }
+}
+
+/* ── 關卡二 ── */
+function noodleStart(){
+  S.stage = 'noodle'; show('noodle');
+  nextNoodle();
+}
+function nextNoodle(){
+  const n = S.noodle, i = n.round;
+  n.speed = [.82, 1.05, 1.35][i]; n.zw = [.115, .085, .062][i];
+  n.zc = .22 + Math.random() * .56;
+  n.x = Math.random() * .2; n.dir = 1; n.live = true;
+  el.nZone.style.left = ((n.zc - n.zw) * 100) + '%';
+  el.nZone.style.width = (n.zw * 200) + '%';
+}
+function noodleTick(dt){
+  const n = S.noodle;
+  if (!n.live) return;
+  n.x += n.dir * n.speed * dt;
+  if (n.x > 1){ n.x = 1; n.dir = -1; }
+  if (n.x < 0){ n.x = 0; n.dir = 1; }
+  el.nMark.style.left = (n.x * 100) + '%';
+}
+function scoop(){
+  const n = S.noodle;
+  if (!n.live) return;
+  n.live = false;
+  const d = Math.abs(n.x - n.zc);
+  if (d <= n.zw){
+    const pts = Math.round(100 - (d / n.zw) * 22);
+    n.results.push(pts);
+    el.nHint.textContent = d < n.zw * .3 ? '完美，麵芯剛斷。' : '剛好，起鍋。';
+  } else {
+    n.results.push(Math.max(0, 46 - Math.round((d - n.zw) * 190)));
+    el.nHint.textContent = n.x < n.zc ? '太早了，麵還硬。' : '太晚了，麵爛在鍋裡。';
+    addNoise(9);
+  }
+  el.nRounds.children[n.round].classList.add('on');
+  n.round++;
+  if (n.round >= 3){
+    S.score.noodle = Math.round(n.results.reduce((a,b)=>a+b,0) / 3);
+    setTimeout(()=>{ if (S.playing) topStart(); }, 700);
+  } else {
+    setTimeout(()=>{ if (S.playing) nextNoodle(); }, 550);
+  }
+}
+
+/* ── 關卡三 ── */
+function topStart(){
+  S.stage = 'topping'; show('topping');
+  el.field.innerHTML = '';
+}
+function spawnItem(){
+  const t = S.top;
+  const bad = Math.random() < .3;
+  const name = bad ? BAD[(Math.random()*BAD.length)|0] : GOOD[(Math.random()*GOOD.length)|0];
+  const node = document.createElement('button');
+  node.className = 'item ' + (bad ? 'bad' : 'good');
+  node.textContent = name;
+  node.style.left = (12 + Math.random() * 76) + '%';
+  node.style.top = '-6%';
+  const it = { node, bad, y:-6, v:11 + Math.random() * 9, id:++t.id };
+  node.addEventListener('pointerdown', ev => { ev.preventDefault(); grab(it); });
+  el.field.appendChild(node);
+  t.items.push(it);
+}
+function popText(it, txt, color){
+  const p = document.createElement('span');
+  p.className = 'pop'; p.textContent = txt; p.style.color = color;
+  p.style.left = it.node.style.left; p.style.top = it.y + '%';
+  el.field.appendChild(p);
+  setTimeout(()=>p.remove(), 620);
+}
+function removeItem(it){
+  it.node.remove();
+  S.top.items = S.top.items.filter(x => x.id !== it.id);
+}
+function grab(it){
+  const t = S.top;
+  if (it.bad){ t.wrong++; addNoise(13); popText(it, '不是食物', '#ff6b4a'); }
+  else { t.caught++; popText(it, '+1', '#86be5b'); }
+  removeItem(it);
+  el.tCount.textContent = '接到 ' + t.caught + ' · 掉了 ' + t.missed;
+}
+function topTick(dt){
+  const t = S.top;
+  t.left -= dt;
+  t.spawn -= dt;
+  if (t.spawn <= 0 && t.left > 1){ t.spawn = .46 + Math.random() * .3; spawnItem(); }
+  for (const it of t.items.slice()){
+    it.y += it.v * dt;
+    it.node.style.top = it.y + '%';
+    if (it.y > 104){
+      if (!it.bad){ t.missed++; addNoise(5); }
+      removeItem(it);
+      el.tCount.textContent = '接到 ' + t.caught + ' · 掉了 ' + t.missed;
+    }
+  }
+  if (t.left <= 0){
+    const need = t.caught + t.missed + t.wrong * 2;
+    const ratio = need ? t.caught / need : 0;
+    S.score.top = clamp(Math.round(ratio * 78 + Math.min(t.caught, 11) * 2), 0, 100);
+    finish();
+  }
+}
+
+/* ── 主迴圈 ── */
+let last = 0, raf = null;
+function loop(ts){
+  raf = requestAnimationFrame(loop);
+  const dt = last ? Math.min(.05, (ts - last) / 1000) : 0;
+  last = ts;
+  if (!S.playing) return;
+
+  S.elapsed += dt;
+  const m = Math.floor(S.elapsed * 7 / 60);
+  el.clock.firstChild.nodeValue = '04:' + String(m).padStart(2, '0');
+
+  S.sleep = clamp(S.sleep + 6.4 * dt, 0, 100);
+  lidTick(dt);
+  if (!S.playing) return;
+
+  if (S.stage === 'soup') soupTick(dt);
+  else if (S.stage === 'noodle') noodleTick(dt);
+  else if (S.stage === 'topping') topTick(dt);
+
+  el.sleepFill.style.width = S.sleep + '%';
+  el.sleepVal.textContent = Math.round(S.sleep);
+  el.noiseFill.style.width = S.noise + '%';
+  el.noiseVal.textContent = Math.round(S.noise);
+  el.door.style.opacity = (S.noise / 100 * .85).toFixed(2);
+  el.wrap.style.filter = 'blur(' + (S.sleep > 45 ? ((S.sleep - 45) / 55 * 2.6).toFixed(2) : 0) + 'px)';
+}
+
+/* ── 開始 / 結束 ── */
+function start(){
+  S = fresh();
+  el.nRounds.querySelectorAll('i').forEach(i => i.classList.remove('on'));
+  el.field.innerHTML = '';
+  el.tCount.textContent = '接到 0 · 掉了 0';
+  el.soupHint.textContent = '把白線壓在綠色區間裡。滾出來會噴、會吵。';
+  el.nHint.textContent = '白線進到琥珀色區間時撈。太早生、太晚爛。';
+  el.lids.classList.remove('is-on');
+  el.lidTop.style.height = '0'; el.lidBot.style.height = '0';
+  el.wrap.style.filter = 'blur(0px)';
+  el.door.style.opacity = 0;
+  S.playing = true;
+  soupStart();
+}
+function stop(){
+  S.playing = false;
+  S.soup.holding = false;
+  el.lids.classList.remove('is-on');
+  el.wrap.style.filter = 'blur(0px)';
+  for (const it of S.top.items.slice()) removeItem(it);
+}
+function gameOver(reason){
+  if (S.ended) return;
+  S.ended = true;
+  stop();
+  const t = { total:0, title:'', said:'' };
+  if (reason === 'sleep'){
+    t.title = '你睡著了';
+    t.said = '麵在鍋裡爛成一團，湯燒到剩下鹹味。早上七點你會在椅子上醒來，聞到自己的失敗。';
+  } else {
+    t.title = '室友醒了';
+    t.said = '走廊的燈亮了，門把轉了一下。「你在幹嘛？」——這碗麵從此不屬於你。';
+  }
+  result(0, t.title, t.said, true);
+}
+function finish(){
+  if (S.ended) return;
+  S.ended = true;
+  stop();
+  const s = S.score;
+  const total = clamp(Math.round(s.soup * .3 + s.noodle * .4 + s.top * .3 - S.noise * .12), 0, 100);
+  let title, said;
+  if (total >= 92){ title = '深夜牛肉麵之神'; said = '整條巷子沒人知道剛剛發生了什麼。你也不會告訴任何人。'; }
+  else if (total >= 78){ title = '巷口老闆會點頭'; said = '湯清、麵挺、料整齊。這種手感通常撐不過第二碗，好好記住今天。'; }
+  else if (total >= 62){ title = '這碗可以'; said = '不完美，但你在四點的廚房裡做出了一碗能吃的東西，這已經超過大部分人。'; }
+  else if (total >= 40){ title = '配影集剛好'; said = '麵有點爛、蔥花掉了幾撮。反正燈很暗，看不清楚。'; }
+  else { title = '明天記得買泡麵'; said = '你把牛肉麵煮成了一種湯。它有溫度，這是唯一的優點。'; }
+  result(total, title, said, false);
+}
+function result(total, title, said, over){
+  const s = S.score;
+  $('rTotal').textContent = total;
+  $('rTitle').textContent = title;
+  $('rSaid').textContent = said;
+  $('rSoup').textContent = over ? '—' : s.soup;
+  $('rNoodle').textContent = over ? '—' : s.noodle;
+  $('rTop').textContent = over ? '—' : s.top;
+  window.__share = '04:00 牛肉麵｜' + title + ' ' + total + '/100（湯 ' + s.soup + '、麵 ' + s.noodle + '、料 ' + s.top + '，撐開眼皮 ' + S.saves + ' 次）';
+  show('result');
+}
+
+/* ── 輸入 ── */
+function hold(on){ if (S.playing && S.stage === 'soup') S.soup.holding = on; }
+function primary(){
+  if (!wakeUp()) return;
+  if (S.playing && S.stage === 'noodle') scoop();
+}
+$('startBtn').addEventListener('click', start);
+$('againBtn').addEventListener('click', start);
+$('copyBtn').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(window.__share || ''); e.target.textContent = '已複製'; }
+  catch { e.target.textContent = '複製失敗，手動選取吧'; }
+});
+el.holdBtn.addEventListener('pointerdown', e => { e.preventDefault(); if (wakeUp()) hold(true); });
+['pointerup','pointercancel','pointerleave'].forEach(k =>
+  el.holdBtn.addEventListener(k, () => hold(false)));
+el.scoopBtn.addEventListener('pointerdown', e => { e.preventDefault(); primary(); });
+el.lids.addEventListener('pointerdown', e => { e.preventDefault(); wakeUp(); });
+window.addEventListener('keydown', e => {
+  if (e.code !== 'Space' && e.code !== 'Enter') return;
+  e.preventDefault();
+  if (e.repeat) return;
+  if (!wakeUp()) return;
+  if (!S.playing){ if (S.scene !== 'topping') start(); return; }
+  if (S.stage === 'soup') hold(true);
+  else if (S.stage === 'noodle') scoop();
+});
+window.addEventListener('keyup', e => { if (e.code === 'Space') hold(false); });
+window.addEventListener('blur', () => hold(false));
+
+S = fresh();
+raf = requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
