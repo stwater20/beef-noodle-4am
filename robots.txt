@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stwater20.github.io/beef-noodle-4am/sitemap.xml

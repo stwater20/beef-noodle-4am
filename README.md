@@ -1,54 +1,53 @@
-# 04:00 牛肉麵 — 別吵醒任何人
+# 半夜四點牛肉麵
 
-半夜四點的廚房小遊戲。顧火、撈麵、擺料，同時撐住自己的眼皮，還要不吵醒室友。
-純 HTML/CSS/JS 單檔，無相依套件，手機可玩。
+凌晨四點的廚房小遊戲，加一份「現在還開著的牛肉麵」名單。純靜態單頁，無框架、無後端、無追蹤。
+
+線上玩：https://stwater20.github.io/beef-noodle-4am/
 
 ## 玩法
 
-| 關卡 | 你要做的事 |
+| 步驟 | 你要做的事 |
 |---|---|
-| 熱湯 | 按住「開火」，把白線壓在綠色區間，累積熱度到 100。超過 95 度湯會滾出來，噪音直接跳一大格。 |
-| 撈麵 | 三把麵。白線進入琥珀色區間時撈起來，區間會越來越窄、跑得越來越快。 |
-| 擺料 | 點掉落的食材放進碗裡。點到不是食物的東西會撞出聲音，讓食材掉到地上也會。 |
+| 熱湯 | 按住開火，把白線壓在綠色區間累積熱度。超過 95 度湯會滾出來，噪音一次跳一大格。 |
+| 撈麵 | 三把麵。白線進入琥珀色區間時撈起，區間越來越窄、跑得越來越快。 |
+| 擺料 | 點掉落的食材進碗。點到不是食物的東西會撞出聲音，讓食材掉到地上也會。 |
 
-兩條命線：
+兩條命線與一支手機：
 
-- **睡意** 一直往上漲，超過某個點眼皮會闔下來，這時候點畫面（或按空白鍵）撐住。完全闔上就結束。
-- **噪音** 滿了室友就會醒，遊戲直接結束。畫面右邊那道光就是他房門的門縫。
+- **睡意** 一直漲，超過門檻眼皮會闔下來，點畫面（或空白鍵）撐住，完全闔上就結束。
+- **噪音** 滿了室友會醒，直接結束。
+- **手機** 半夜會有人傳訊息催你煮麵。已讀不回有加分、睡意還會下降；回他則睡意暴增、扣分，而且他會馬上再傳一句。
 
-分數 = 湯 30% + 麵 40% + 料 30% − 噪音懲罰。
+分數 = 湯 26% + 麵 34% + 料 26% + 已讀不回加分 − 回訊扣分 − 噪音懲罰。
 
-鍵盤：空白鍵 = 按住開火 / 撈麵 / 撐住眼皮。
+## 內容與 SEO
+
+- `<title>` / description / OG / Twitter card 都鎖「半夜四點牛肉麵」「凌晨四點牛肉麵」「24 小時牛肉麵」等關鍵字
+- JSON-LD：`VideoGame` + `FAQPage`（FAQ 有機會吃到 Google 的問答結構化摘要）
+- `og.png` 1200×630 深夜燈箱版分享圖
+- `robots.txt` + `sitemap.xml`
+- 台灣牛肉麵知識段（紅燒／清燉／半筋半肉／麵體／岡山眷村起源）是真的可爬內容，不是關鍵字堆疊
+- 台北深夜牛肉麵名單 + `navigator.geolocation` 一鍵開 Google 地圖找附近（座標不離開瀏覽器）
+- 頁尾與結算畫面導流回 sectools.tw/tools 與其他工具
+
+### 換網址時要改的地方
+
+如果之後掛到自訂網域（例如 `beef-noodle.sectools.tw`），把這幾處的 `https://stwater20.github.io/beef-noodle-4am/` 換掉：
+
+- `index.html`：`<link rel="canonical">`、`og:url`、`og:image`、`twitter:image`、JSON-LD 的 `url` 與 `image`、複製戰績用的分享網址
+- `robots.txt` 的 Sitemap 行
+- `sitemap.xml` 的 `<loc>`
 
 ## 本機開
 
 ```bash
-open index.html      # macOS
-# 或
-python3 -m http.server 8000
+python3 -m http.server 8000   # 然後開 http://localhost:8000
 ```
 
 ## 部署到 GitHub Pages
 
-```bash
-git init
-git add .
-git commit -m "04:00 牛肉麵"
-git branch -M main
-git remote add origin git@github.com:<你的帳號>/<repo 名稱>.git
-git push -u origin main
-```
+Settings → Pages → Source 選 `Deploy from a branch`、branch `main`、資料夾 `/ (root)`。
 
-然後在 repo 的 **Settings → Pages** 把 Source 設成 `Deploy from a branch`、
-branch 選 `main` / 資料夾 `/ (root)`，存檔。一兩分鐘後網址會是：
+## 免責
 
-```
-https://<你的帳號>.github.io/<repo 名稱>/
-```
-
-裝了 GitHub CLI 的話，前面那串可以縮成一行：
-
-```bash
-gh repo create <repo 名稱> --public --source=. --push
-gh api -X POST repos/{owner}/<repo 名稱>/pages -f 'source[branch]=main' -f 'source[path]=/'
-```
+店家資訊與營業時間取自公開地圖資料，僅供參考，請以店家公告為準。本站不隸屬於任何店家，也不指涉任何新聞當事人。

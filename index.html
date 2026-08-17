@@ -1,275 +1,390 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>04:00 牛肉麵 — 別吵醒任何人</title>
-<meta name="description" content="半夜四點的廚房小遊戲：顧火、撈麵、擺料，撐住眼皮，別吵醒室友。">
+<title>半夜四點牛肉麵｜凌晨煮麵小遊戲＋深夜還開著的牛肉麵地圖</title>
+<meta name="description" content="半夜四點牛肉麵：免費線上小遊戲，顧火、撈麵、擺料，撐住眼皮還要已讀不回。附台北 24 小時與凌晨營業牛肉麵名單，一鍵用定位找附近還開著的店。">
+<meta name="keywords" content="半夜四點牛肉麵,凌晨四點牛肉麵,牛肉麵,24小時牛肉麵,深夜營業牛肉麵,台北牛肉麵,紅燒牛肉麵,清燉牛肉麵,半筋半肉,煮麵遊戲,網頁小遊戲">
+<meta name="author" content="SecTools.tw">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://stwater20.github.io/beef-noodle-4am/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="SecTools.tw 神奇無用工具集">
+<meta property="og:title" content="半夜四點牛肉麵｜凌晨煮麵模擬器">
+<meta property="og:description" content="顧火、撈麵、擺料，撐住眼皮，手機一直震也要已讀不回。煮完告訴你哪幾間現在還開著。">
+<meta property="og:url" content="https://stwater20.github.io/beef-noodle-4am/">
+<meta property="og:image" content="https://stwater20.github.io/beef-noodle-4am/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="深夜燈箱上寫著半夜四點牛肉麵，旁邊一碗冒煙的紅燒牛肉麵">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="半夜四點牛肉麵｜凌晨煮麵模擬器">
+<meta name="twitter:description" content="沒人叫你煮。你自己想吃，才值得起來。">
+<meta name="twitter:image" content="https://stwater20.github.io/beef-noodle-4am/og.png">
+<meta name="theme-color" content="#0d151f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d151f'/%3E%3Cellipse cx='16' cy='14' rx='12' ry='4' fill='%23e3a138'/%3E%3Cpath d='M4 13h24l-3 11a5 5 0 0 1-5 4h-8a5 5 0 0 1-5-4z' fill='%23c6382d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&family=Noto+Serif+TC:wght@900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root{
-  --night:#0d151f;
-  --night-2:#17242f;
-  --hood:#e7f0f4;
-  --flame:#4fb7f0;
-  --broth:#e3a138;
-  --bowl:#c6382d;
-  --scallion:#86be5b;
-  --dim:#6d8497;
-  --led:#ff6b4a;
-  --ui: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --mono: "Share Tech Mono", ui-monospace, monospace;
+  --night:#0d151f; --night-2:#17242f; --panel:#101b26; --line:#22323f;
+  --sign:#e23b2e; --sign-lit:#ff5f4f;
+  --amber:#e3a138; --cream:#f2ece0; --steel:#8a9aa6; --dim:#6d8497;
+  --scall:#86be5b; --led:#ff6b4a; --bowl:#c6382d;
+  --ui:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --sign-face:"Noto Serif TC","Songti TC",serif;
+  --mono:"Share Tech Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html{scroll-behavior:smooth}
 body{
-  margin:0;
-  background:var(--night);
-  color:var(--hood);
-  font-family:var(--ui);
-  overflow:hidden;
-  user-select:none;
+  margin:0;background:var(--night);color:var(--cream);
+  font-family:var(--ui);font-size:16px;line-height:1.75;
+  overflow-x:hidden;
 }
-/* 抽油煙機的燈：從上方打下來的一道冷光 */
-.room{
-  position:fixed;inset:0;
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
   background:
-    radial-gradient(120% 65% at 50% -12%, rgba(231,240,244,.16), transparent 60%),
-    radial-gradient(80% 50% at 50% 108%, rgba(227,161,56,.10), transparent 70%),
-    linear-gradient(180deg,var(--night-2),var(--night) 60%);
+    radial-gradient(120% 60% at 50% -14%,rgba(242,236,224,.15),transparent 62%),
+    radial-gradient(80% 42% at 50% 46%,rgba(227,161,56,.07),transparent 70%),
+    linear-gradient(180deg,var(--night-2),var(--night) 46%);
 }
-/* 室友房門的縫：噪音越高，光越亮 */
-.door{
-  position:fixed;top:0;right:0;width:10px;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,214,140,.9));
-  opacity:0;transition:opacity .25s;pointer-events:none;
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.wrap{
-  position:relative;height:100%;
-  max-width:520px;margin:0 auto;
-  padding:max(12px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));
-  display:flex;flex-direction:column;
-  filter:blur(0px);
+.shell{max-width:560px;margin:0 auto;padding:0 18px}
+a{color:var(--amber);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sign-lit);outline-offset:3px}
+.masthead{padding:22px 0 6px;text-align:center}
+.tick{font-family:var(--mono);font-size:12px;letter-spacing:.26em;color:var(--dim)}
+.tick b{color:var(--led);font-weight:400}
+.lightbox{
+  display:inline-block;margin:12px 0 0;padding:12px 20px 14px;
+  background:var(--sign);border-top:4px solid var(--sign-lit);
+  box-shadow:0 0 44px rgba(226,59,46,.38),inset 0 -14px 30px rgba(0,0,0,.22);
+  animation:flick 7s infinite steps(1,end);
 }
-
-/* ── HUD：電子鐘就是計時器 ── */
-.hud{display:flex;align-items:flex-end;gap:14px;padding-top:6px}
-.clock{font-family:var(--mono);font-size:40px;line-height:.9;color:var(--led);
-  text-shadow:0 0 18px rgba(255,107,74,.45);letter-spacing:2px}
-.clock small{display:block;font-family:var(--ui);font-size:10px;letter-spacing:.28em;
-  color:var(--dim);text-shadow:none;margin-top:6px}
-.meters{flex:1;display:flex;flex-direction:column;gap:8px;padding-bottom:6px}
-.meter{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.2em;color:var(--dim)}
-.meter .bar{flex:1;height:6px;background:#0a1017;border-radius:99px;overflow:hidden}
-.meter .fill{height:100%;width:0%;border-radius:99px;transition:width .12s linear}
-.meter .val{font-family:var(--mono);font-size:11px;color:var(--dim);width:26px;text-align:right}
+@keyframes flick{0%,96%{opacity:1}97%{opacity:.55}98%{opacity:1}99%{opacity:.7}}
+h1{
+  font-family:var(--sign-face);font-weight:900;
+  font-size:clamp(31px,9.6vw,46px);line-height:1;margin:0;
+  letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.22);
+}
+.tagline{margin:16px auto 0;max-width:22em;font-size:14px;color:#a9bcc9}
+.tagline strong{color:var(--cream);font-weight:900}
+.stage{margin:18px 0 6px;background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.hud{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.clock{font-family:var(--mono);font-size:30px;line-height:1;color:var(--led);text-shadow:0 0 16px rgba(255,107,74,.4)}
+.meters{flex:1;display:flex;flex-direction:column;gap:7px}
+.meter{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.18em;color:var(--dim)}
+.meter .bar{flex:1;height:5px;background:#08101a;border-radius:99px;overflow:hidden}
+.meter .fill{display:block;height:100%;width:0;border-radius:99px;transition:width .12s linear}
 #sleepFill{background:linear-gradient(90deg,#3f5b78,#8f7bd6)}
 #noiseFill{background:linear-gradient(90deg,#3f5b78,var(--led))}
-
-/* ── 場景 ── */
-.scene{flex:1;display:none;flex-direction:column;justify-content:center;gap:22px;text-align:center}
+.meter .val{font-family:var(--mono);font-size:11px;color:var(--steel);width:24px;text-align:right}
+.board{position:relative;min-height:clamp(352px,50dvh,428px);padding:16px 16px 18px}
+.scene{display:none;height:100%;flex-direction:column;justify-content:center;gap:16px;text-align:center}
 .scene.is-on{display:flex}
-h1{font-size:clamp(38px,13vw,62px);font-weight:900;line-height:.94;margin:0;letter-spacing:-.02em}
-h1 em{font-style:normal;display:block;color:var(--broth)}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--flame)}
-.lede{margin:0 auto;max-width:24em;font-size:14px;line-height:1.9;color:#a9bcc9}
-.stagename{font-size:11px;letter-spacing:.3em;color:var(--dim)}
-h2{font-size:26px;font-weight:900;margin:0}
-.hint{font-size:13px;color:#a9bcc9;min-height:1.6em;line-height:1.6}
-
+.step{font-size:10px;letter-spacing:.3em;color:var(--dim)}
+h2{font-family:var(--sign-face);font-weight:900;font-size:23px;margin:2px 0 0;letter-spacing:.02em}
+.hint{margin:0;font-size:13px;line-height:1.7;color:#a9bcc9;min-height:2.6em}
 .btn{
-  font-family:var(--ui);font-weight:900;font-size:17px;
-  padding:16px 26px;border:0;border-radius:2px;
-  background:var(--broth);color:#231303;cursor:pointer;
-  letter-spacing:.06em;
+  font-family:var(--ui);font-weight:900;font-size:16px;letter-spacing:.06em;
+  padding:15px 24px;border:0;border-radius:2px;cursor:pointer;
+  background:var(--amber);color:#241503;
 }
 .btn:active{transform:translateY(1px)}
-.btn.ghost{background:transparent;color:var(--hood);box-shadow:inset 0 0 0 1px #33475a;font-weight:500;font-size:14px}
-.btn:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
-.actions{display:flex;flex-direction:column;gap:10px;align-items:center}
-
-/* ── 關卡一：顧火 ── */
-.stove{display:flex;justify-content:center;align-items:flex-end;gap:26px;height:230px}
-.gauge{position:relative;width:26px;height:200px;background:#0a1017;border-radius:99px;overflow:hidden}
-.gauge .zone{position:absolute;left:0;right:0;background:rgba(134,190,91,.32);
-  box-shadow:inset 0 0 0 1px rgba(134,190,91,.7)}
-.gauge .needle{position:absolute;left:-5px;right:-5px;height:3px;background:var(--hood);
-  box-shadow:0 0 10px rgba(231,240,244,.8)}
-.pot{position:relative;width:132px}
-.pot .body{height:74px;background:linear-gradient(180deg,#8a9aa6,#4a5b68);border-radius:0 0 14px 14px}
-.pot .broth{position:absolute;left:8px;right:8px;top:6px;height:10px;background:var(--broth);
-  border-radius:99px;filter:blur(1px);opacity:.9}
-.flame{display:flex;justify-content:center;gap:5px;height:34px;align-items:flex-end;margin-top:-2px}
-.flame i{display:block;width:9px;background:linear-gradient(180deg,rgba(79,183,240,0),var(--flame));
-  border-radius:99px 99px 3px 3px;height:6px;transition:height .1s}
-.heatbar{width:200px;height:8px;margin:0 auto;background:#0a1017;border-radius:99px;overflow:hidden}
-.heatbar i{display:block;height:100%;width:0%;background:var(--broth)}
-
-/* ── 關卡二：撈麵 ── */
-.track{position:relative;width:100%;height:52px;background:#0a1017;border-radius:2px;overflow:hidden}
-.track .zone{position:absolute;top:0;bottom:0;background:rgba(227,161,56,.28);
-  box-shadow:inset 0 0 0 1px rgba(227,161,56,.8)}
-.track .mark{position:absolute;top:0;bottom:0;width:4px;background:var(--hood);
-  box-shadow:0 0 12px rgba(231,240,244,.9)}
-.rounds{display:flex;gap:6px;justify-content:center}
-.rounds i{width:26px;height:3px;background:#2a3b4b;display:block}
-.rounds i.on{background:var(--scallion)}
-
-/* ── 關卡三：擺料 ── */
-.field{position:relative;flex:1;min-height:300px;overflow:hidden;border-radius:2px}
-.item{position:absolute;transform:translate(-50%,-50%);padding:9px 12px;border-radius:2px;
-  font-size:14px;font-weight:900;white-space:nowrap;cursor:pointer;
-  background:#22323f;color:var(--hood);box-shadow:inset 0 0 0 1px #3b4f60}
-.item.good{background:#2c3a2a;box-shadow:inset 0 0 0 1px var(--scallion)}
+.btn.wide{width:100%;max-width:280px}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px var(--line);font-weight:500;font-size:14px}
+.btn.sign{background:var(--sign);color:#fff}
+.acts{display:flex;flex-direction:column;align-items:center;gap:9px}
+.stove{display:flex;justify-content:center;align-items:flex-end;gap:24px;height:172px}
+.gauge{position:relative;width:22px;height:158px;background:#08101a;border-radius:99px;overflow:hidden}
+.gauge .zone{position:absolute;left:0;right:0;bottom:58%;height:22%;background:rgba(134,190,91,.3);box-shadow:inset 0 0 0 1px rgba(134,190,91,.75)}
+.gauge .needle{position:absolute;left:-5px;right:-5px;height:3px;bottom:0;background:var(--cream);box-shadow:0 0 10px rgba(242,236,224,.85)}
+.potwrap{width:150px}
+.hoodlight{height:16px;background:linear-gradient(180deg,rgba(242,236,224,.22),transparent);margin-bottom:6px}
+.pot{position:relative}
+.pot .lipline{height:5px;background:#b7c4cc;border-radius:2px}
+.pot .body{height:62px;background:linear-gradient(180deg,#8a9aa6,#465866);border-radius:0 0 12px 12px}
+.pot .broth{position:absolute;left:9px;right:9px;top:9px;height:9px;background:var(--amber);border-radius:99px;filter:blur(1px)}
+.flame{display:flex;justify-content:center;gap:5px;align-items:flex-end;height:30px}
+.flame i{display:block;width:9px;height:6px;border-radius:99px 99px 3px 3px;background:linear-gradient(180deg,rgba(79,183,240,0),#4fb7f0)}
+.bar-lg{width:min(240px,80%);height:7px;margin:0 auto;background:#08101a;border-radius:99px;overflow:hidden}
+.bar-lg i{display:block;height:100%;width:0;background:var(--amber)}
+.track{position:relative;height:56px;background:#08101a;border-radius:2px;overflow:hidden}
+.track .zone{position:absolute;top:0;bottom:0;background:rgba(227,161,56,.26);box-shadow:inset 0 0 0 1px rgba(227,161,56,.85)}
+.track .mark{position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--cream);box-shadow:0 0 12px rgba(242,236,224,.9)}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:26px;height:3px;background:#2a3b4b}
+.dots i.on{background:var(--scall)}
+.field{position:relative;flex:1;min-height:236px;overflow:hidden}
+.item{position:absolute;transform:translate(-50%,-50%);padding:9px 12px;border:0;border-radius:2px;
+  font-family:var(--ui);font-size:14px;font-weight:900;white-space:nowrap;cursor:pointer;
+  background:#2c3a2a;color:var(--cream);box-shadow:inset 0 0 0 1px var(--scall)}
 .item.bad{background:#3a2622;box-shadow:inset 0 0 0 1px var(--led)}
-.counter{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.14em}
-.pop{position:absolute;transform:translate(-50%,-50%);font-family:var(--mono);font-size:13px;
-  pointer-events:none;animation:pop .6s ease-out forwards}
-@keyframes pop{to{opacity:0;transform:translate(-50%,-190%)}}
-
-/* ── 眼皮 ── */
-.lids{position:fixed;inset:0;pointer-events:none;z-index:30;display:none}
-.lids.is-on{display:block;pointer-events:auto}
+.pop{position:absolute;transform:translate(-50%,-50%);font-family:var(--mono);font-size:13px;pointer-events:none;animation:pop .6s ease-out forwards}
+@keyframes pop{to{opacity:0;transform:translate(-50%,-200%)}}
+.counter{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--dim)}
+.lids{position:absolute;inset:0;z-index:6;display:none}
+.lids.is-on{display:block}
 .lid{position:absolute;left:0;right:0;height:0;background:#05090d}
-.lid.top{top:0;box-shadow:0 10px 26px rgba(0,0,0,.9)}
-.lid.bot{bottom:0;box-shadow:0 -10px 26px rgba(0,0,0,.9)}
-.wake{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  font-weight:900;font-size:22px;letter-spacing:.4em;color:var(--led);
-  animation:blink .55s steps(2,end) infinite}
-@keyframes blink{50%{opacity:.25}}
-
-/* ── 結果 ── */
-.bowlart{width:190px;height:150px;margin:0 auto;display:block}
+.lid.t{top:0;box-shadow:0 8px 22px rgba(0,0,0,.9)}
+.lid.b{bottom:0;box-shadow:0 -8px 22px rgba(0,0,0,.9)}
+.wake{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;
+  font-weight:900;font-size:20px;letter-spacing:.42em;color:var(--led);animation:blink .55s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.22}}
+.phone{position:absolute;left:12px;right:12px;bottom:12px;z-index:8;
+  background:#1b2a36;border:1px solid #33475a;border-radius:12px;padding:12px 13px;
+  text-align:left;transform:translateY(150%);transition:transform .32s cubic-bezier(.2,.9,.3,1)}
+.phone.is-on{transform:translateY(0)}
+.phone .who{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.16em;color:var(--dim)}
+.phone .msg{margin:6px 0 10px;font-size:15px;font-weight:500;line-height:1.6}
+.phone .row{display:flex;gap:8px}
+.phone .row .btn{flex:1;padding:11px 8px;font-size:14px}
+.bowlart{width:170px;height:136px;margin:0 auto;display:block}
 .steam{animation:rise 3.4s ease-in-out infinite}
 .steam:nth-of-type(2){animation-delay:.9s}
 .steam:nth-of-type(3){animation-delay:1.8s}
-@keyframes rise{0%{opacity:0;transform:translateY(6px)}40%{opacity:.55}100%{opacity:0;transform:translateY(-16px)}}
-.total{font-family:var(--mono);font-size:64px;line-height:1;color:var(--broth)}
-.total span{font-size:18px;color:var(--dim)}
-.title-earned{font-size:22px;font-weight:900}
-.breakdown{display:flex;justify-content:center;gap:20px;font-size:11px;letter-spacing:.16em;color:var(--dim)}
-.breakdown b{display:block;font-family:var(--mono);font-size:20px;color:var(--hood);font-weight:400;letter-spacing:0}
-.said{font-size:13px;color:#a9bcc9;line-height:1.8;max-width:22em;margin:0 auto}
-.foot{font-size:10px;letter-spacing:.2em;color:#3f5568;text-align:center;padding-top:10px}
-@media (prefers-reduced-motion: reduce){
-  *{animation:none!important;transition:none!important}
-}
+@keyframes rise{0%{opacity:0;transform:translateY(6px)}40%{opacity:.6}100%{opacity:0;transform:translateY(-16px)}}
+.total{font-family:var(--mono);font-size:56px;line-height:1;color:var(--amber)}
+.total i{font-style:normal;font-size:16px;color:var(--dim)}
+.earned{font-family:var(--sign-face);font-weight:900;font-size:21px;margin:6px 0 0}
+.cards{display:flex;justify-content:center;gap:16px;font-size:10px;letter-spacing:.16em;color:var(--dim)}
+.cards b{display:block;font-family:var(--mono);font-size:19px;font-weight:400;letter-spacing:0;color:var(--cream)}
+.said{margin:0 auto;max-width:23em;font-size:13.5px;line-height:1.85;color:#a9bcc9}
+section.block{padding:34px 0 6px}
+h3{font-family:var(--sign-face);font-weight:900;font-size:20px;margin:0 0 6px;letter-spacing:.02em}
+.eyebrow{margin:0 0 14px;font-size:10px;letter-spacing:.3em;color:var(--dim)}
+p{margin:0 0 14px;font-size:15px;color:#c3d0d9}
+.shops{list-style:none;margin:16px 0 10px;padding:0}
+.shops li{border-top:1px solid var(--line);padding:13px 0}
+.shops li:last-child{border-bottom:1px solid var(--line)}
+.shops a{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--cream)}
+.shops .nm{font-weight:900;font-size:15.5px}
+.shops .hr{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--amber);white-space:nowrap}
+.shops .ad{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+.fine{font-size:11.5px;color:var(--dim);line-height:1.7}
+.geo{width:100%;margin:6px 0 4px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:900;font-size:15px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋ ";color:var(--amber)}
+details[open] summary::before{content:"－ "}
+details p{margin:10px 0 2px;font-size:14px}
+.dl{margin:0}
+.dl dt{font-weight:900;font-size:15px;margin-top:14px;color:var(--cream)}
+.dl dd{margin:4px 0 0;font-size:14.5px;color:#c3d0d9}
+.plug{margin:26px 0 0;padding:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.plug p{margin:0 0 10px;font-size:14px}
+.plug ul{margin:0;padding-left:1.1em;font-size:14px}
+.plug li{margin:5px 0}
+footer{padding:28px 0 40px;text-align:center}
+footer p{font-size:11.5px;color:#4f6878;letter-spacing:.04em;margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="room"></div>
-<div class="door" id="door"></div>
 
-<div class="wrap" id="wrap">
-  <div class="hud">
-    <div class="clock" id="clock">04:00<small>廚房</small></div>
-    <div class="meters">
-      <div class="meter"><span>睡意</span><span class="bar"><span class="fill" id="sleepFill"></span></span><span class="val" id="sleepVal">0</span></div>
-      <div class="meter"><span>噪音</span><span class="bar"><span class="fill" id="noiseFill"></span></span><span class="val" id="noiseVal">0</span></div>
-    </div>
-  </div>
+<div class="shell">
 
-  <!-- 標題 -->
-  <section class="scene is-on" id="sc-title">
-    <div>
-      <p class="kicker">04:00 · 全家都在睡</p>
-      <h1>牛肉麵<em>別吵醒任何人</em></h1>
-    </div>
-    <p class="lede">湯還在冰箱、麵剩最後一把、眼皮重得像鐵捲門。<br>顧好火、撈起麵、擺上料，然後撐著別睡著。</p>
-    <div class="actions">
-      <button class="btn" id="startBtn">開火</button>
-      <p class="hint">點畫面或按空白鍵操作。眼皮要闔上時，馬上點一下。</p>
-    </div>
-  </section>
+  <header class="masthead">
+    <p class="tick">凌晨 <b id="tickClock">04:00</b> · 全家都在睡</p>
+    <div class="lightbox"><h1>半夜四點牛肉麵</h1></div>
+    <p class="tagline">沒人有資格叫你半夜起來煮麵。<br><strong>你自己想吃，才值得起來。</strong></p>
+  </header>
 
-  <!-- 關卡一 -->
-  <section class="scene" id="sc-soup">
-    <div>
-      <p class="stagename">第一步</p>
-      <h2>把湯熱到剛好</h2>
-    </div>
-    <div class="stove">
-      <div class="gauge"><span class="zone" id="soupZone"></span><span class="needle" id="soupNeedle"></span></div>
-      <div>
-        <div class="pot"><span class="broth"></span><div class="body"></div></div>
-        <div class="flame" id="flame"><i></i><i></i><i></i><i></i><i></i></div>
+  <section class="stage" id="game" aria-label="半夜四點牛肉麵小遊戲">
+    <div class="hud">
+      <p class="clock" id="clock" aria-label="遊戲時鐘">04:00</p>
+      <div class="meters">
+        <p class="meter"><span>睡意</span><span class="bar"><span class="fill" id="sleepFill"></span></span><span class="val" id="sleepVal">0</span></p>
+        <p class="meter"><span>噪音</span><span class="bar"><span class="fill" id="noiseFill"></span></span><span class="val" id="noiseVal">0</span></p>
       </div>
     </div>
-    <div class="heatbar"><i id="heatFill"></i></div>
-    <div class="actions">
-      <button class="btn" id="holdBtn">按住開火</button>
-      <p class="hint" id="soupHint">把白線壓在綠色區間裡。滾出來會噴、會吵。</p>
+
+    <div class="board" id="board">
+
+      <div class="scene is-on" id="sc-title">
+        <p class="step">三個步驟 · 一碗麵</p>
+        <h2>熱湯、撈麵、擺料</h2>
+        <p class="hint">睡意會一直漲，眼皮闔下來就要點掉。<br>噪音滿了室友會醒。手機震了——不用理它。</p>
+        <div class="acts">
+          <button class="btn wide" id="startBtn">開火</button>
+          <p class="hint" style="min-height:0">手機直接點，電腦按空白鍵。</p>
+        </div>
+      </div>
+
+      <div class="scene" id="sc-soup">
+        <div><p class="step">第一步</p><h2>把湯熱到剛好</h2></div>
+        <div class="stove">
+          <div class="gauge"><span class="zone"></span><span class="needle" id="needle"></span></div>
+          <div class="potwrap">
+            <div class="hoodlight"></div>
+            <div class="pot"><span class="broth"></span><div class="lipline"></div><div class="body"></div></div>
+            <div class="flame" id="flame"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="bar-lg"><i id="heatFill"></i></div>
+        <div class="acts">
+          <button class="btn wide" id="holdBtn">按住開火</button>
+          <p class="hint" id="soupHint">白線壓在綠色區間裡。滾出來會噴、會吵。</p>
+        </div>
+      </div>
+
+      <div class="scene" id="sc-noodle">
+        <div><p class="step">第二步</p><h2>三把麵，撈準時間</h2></div>
+        <div class="track"><span class="zone" id="nZone"></span><span class="mark" id="nMark"></span></div>
+        <div class="dots" id="dots"><i></i><i></i><i></i></div>
+        <div class="acts">
+          <button class="btn wide" id="scoopBtn">撈起來</button>
+          <p class="hint" id="nHint">白線進到琥珀色就撈。太早生、太晚爛。</p>
+        </div>
+      </div>
+
+      <div class="scene" id="sc-topping">
+        <div><p class="step">第三步</p><h2>接住能吃的東西</h2></div>
+        <div class="field" id="field"></div>
+        <p class="counter" id="tCount">接到 0 · 掉了 0</p>
+        <p class="hint">點食材放進碗裡。不是食物的別碰，掉到地上也會吵。</p>
+      </div>
+
+      <div class="scene" id="sc-result">
+        <svg class="bowlart" viewBox="0 0 190 150" aria-hidden="true">
+          <g fill="none" stroke="#f2ece0" stroke-width="2" stroke-linecap="round" opacity=".45">
+            <path class="steam" d="M72 34c-7-8 6-12-1-21"/><path class="steam" d="M95 28c-7-9 6-13-1-22"/><path class="steam" d="M118 34c-7-8 6-12-1-21"/>
+          </g>
+          <path d="M28 62h134l-13 52a26 26 0 0 1-25 20H66a26 26 0 0 1-25-20z" fill="#e9edef"/>
+          <path d="M33 84h124l-8 30a26 26 0 0 1-25 20H66a26 26 0 0 1-25-20z" fill="#c6382d"/>
+          <path d="M31 76h128" stroke="#3f6f9c" stroke-width="3"/>
+          <ellipse cx="95" cy="62" rx="67" ry="11" fill="#e3a138"/>
+          <g stroke="#f6e3bd" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M64 60c8-5 14 4 22-1s14 4 22-1"/><path d="M58 66c8-5 14 4 22-1s14 4 22-1"/>
+          </g>
+          <rect x="104" y="53" width="26" height="11" rx="3" fill="#7d3b26"/>
+          <rect x="112" y="60" width="22" height="9" rx="3" fill="#5f2c1d"/>
+          <g fill="#86be5b"><circle cx="52" cy="60" r="3"/><circle cx="72" cy="55" r="2.6"/><circle cx="88" cy="66" r="2.6"/><circle cx="138" cy="61" r="3"/></g>
+        </svg>
+        <div>
+          <p class="total"><span id="rTotal">0</span><i> / 100</i></p>
+          <p class="earned" id="rTitle">—</p>
+        </div>
+        <div class="cards">
+          <div>湯<b id="rSoup">0</b></div><div>麵<b id="rNoodle">0</b></div>
+          <div>料<b id="rTop">0</b></div><div>已讀不回<b id="rIgn">0</b></div>
+        </div>
+        <p class="said" id="rSaid"></p>
+        <div class="acts">
+          <button class="btn wide" id="againBtn">再煮一碗</button>
+          <button class="btn ghost wide" id="copyBtn">複製戰績</button>
+          <a class="btn sign wide" href="#late-night" style="text-decoration:none;text-align:center;line-height:1.2">其實現在有店還開著 →</a>
+        </div>
+      </div>
+
+      <div class="lids" id="lids"><div class="lid t" id="lidT"></div><div class="lid b" id="lidB"></div><p class="wake">撐住</p></div>
+
+      <div class="phone" id="phone">
+        <p class="who"><span>某人</span><span id="phTime">04:0X</span></p>
+        <p class="msg" id="phMsg"></p>
+        <div class="row">
+          <button class="btn" id="ignoreBtn">已讀不回</button>
+          <button class="btn ghost" id="replyBtn">回他</button>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- 關卡二 -->
-  <section class="scene" id="sc-noodle">
-    <div>
-      <p class="stagename">第二步</p>
-      <h2>三把麵，撈準時間</h2>
-    </div>
-    <div class="track"><span class="zone" id="nZone"></span><span class="mark" id="nMark"></span></div>
-    <div class="rounds" id="nRounds"><i></i><i></i><i></i></div>
-    <div class="actions">
-      <button class="btn" id="scoopBtn">撈起來</button>
-      <p class="hint" id="nHint">白線進到琥珀色區間時撈。太早生、太晚爛。</p>
+  <section class="block" id="late-night">
+    <p class="eyebrow">附近的牛肉麵</p>
+    <h3>凌晨四點，其實有店還開著</h3>
+    <p>不用叫任何人起床。台北有幾間 24 小時的牛肉麵，也有開到凌晨兩三點的店——照著吃，比自己熬一鍋快得多。</p>
+    <button class="btn sign geo" id="geoBtn">用定位找附近的牛肉麵</button>
+    <p class="fine" id="geoNote">座標只在你的瀏覽器裡用來開 Google 地圖，這是純靜態網頁，不會送到任何伺服器。</p>
+
+    <h4 style="font-size:13px;letter-spacing:.2em;color:var(--dim);margin:22px 0 0;font-weight:500">台北深夜名單</h4>
+    <ul class="shops">
+      <li><a href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%AE%8F%E7%89%9B%E8%82%89%E9%BA%B5%20%E8%87%BA%E5%8C%97%E5%B8%82%E8%90%AC%E8%8F%AF%E5%8D%80%E6%B4%9B%E9%99%BD%E8%A1%9767%E8%99%9F" target="_blank" rel="noopener">
+        <span><span class="nm">福宏牛肉麵</span><span class="ad">台北萬華 · 洛陽街 67 號</span></span><span class="hr">24 小時</span></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E5%90%B3%E7%89%9B%E8%82%89%E9%BA%B5%20%E8%87%BA%E5%8C%97%E5%B8%82%E8%90%AC%E8%8F%AF%E5%8D%80%E6%B4%9B%E9%99%BD%E8%A1%9745-11%E8%99%9F" target="_blank" rel="noopener">
+        <span><span class="nm">小吳牛肉麵</span><span class="ad">台北萬華 · 洛陽街 45-11 號</span></span><span class="hr">24 小時</span></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E7%81%A3%E7%89%9B%E8%82%89%E9%BA%B5%E9%9B%9E%E6%B9%AF%20%E8%87%BA%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5164%E8%99%9F" target="_blank" rel="noopener">
+        <span><span class="nm">台灣牛肉麵・雞湯</span><span class="ad">台北大安 · 敦化南路一段 164 號</span></span><span class="hr">～03:30</span></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=%E6%9E%97%E6%9D%B1%E8%8A%B3%E7%89%9B%E8%82%89%E9%BA%B5%20%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E5%85%AB%E5%BE%B7%E8%B7%AF%E4%BA%8C%E6%AE%B5322%E8%99%9F" target="_blank" rel="noopener">
+        <span><span class="nm">林東芳牛肉麵</span><span class="ad">台北中山 · 八德路二段 322 號</span></span><span class="hr">～03:00</span></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=%E5%8D%81%E5%85%AB%E5%86%A0%E8%BB%8D%E7%89%9B%E8%82%89%E9%BA%B5%20%E8%87%BA%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E9%80%9A%E5%8C%96%E8%A1%97171%E5%B7%B724%E8%99%9F" target="_blank" rel="noopener">
+        <span><span class="nm">十八 冠軍牛肉麵</span><span class="ad">台北大安 · 通化街 171 巷 24 號（週一休）</span></span><span class="hr">～01:30</span></a></li>
+    </ul>
+    <p class="fine">營業時間會變，出門前先看一下 Google 地圖的即時狀態。名單只是起點，不是排名。</p>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">為什麼是牛肉麵</p>
+    <h3>台灣人吃的那碗，跟別人不一樣</h3>
+    <p>牛肉麵在台灣不是一道菜，是一種基準。每個人心裡都有一間「我家巷口那間」，而且會為它跟人吵架。它便宜、隨時吃得到、半夜也還有人在熬湯——這就是它能變成國民安慰劑的原因。</p>
+    <dl class="dl">
+      <dt>紅燒</dt>
+      <dd>豆瓣醬、醬油與辛香料久燉出來的濃湯，帶點辣與醬香。台灣的川味紅燒牛肉麵一般認為源自高雄岡山一帶的空軍眷村，把岡山豆瓣醬熬進湯裡——四川本地其實沒有這道同名料理，它是道地的台灣發明。</dd>
+      <dt>清燉</dt>
+      <dd>不靠醬料，靠牛骨與白蘿蔔把甜味熬出來。湯清、喝得到肉香，重口味的人第一口會覺得淡，喝到第三口才懂。</dd>
+      <dt>半筋半肉</dt>
+      <dd>牛腱心配牛筋。筋要燉到透、咬下去有膠質的黏度，這是老闆的功夫所在，也是老饕點單的第一句話。</dd>
+      <dt>麵體</dt>
+      <dd>細麵吸湯、寬麵有嚼勁、刀削麵厚薄不均反而好吃。同一鍋湯換個麵就是另一碗，這也是為什麼你在店裡會被問「要粗的還細的」。</dd>
+      <dt>桌上那三樣</dt>
+      <dd>酸菜解膩、蔥花提香、牛油辣醬負責讓你多喝三口湯。台北每年還會辦國際牛肉麵節，分紅燒、清燉等組別評比，得獎的巷口小店隔天就會排隊。</dd>
+    </dl>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">常見問題</p>
+    <h3>關於半夜四點的牛肉麵</h3>
+    <details open><summary>半夜四點真的吃得到牛肉麵嗎？</summary>
+      <p>可以。台北萬華洛陽街一帶有 24 小時營業的牛肉麵店，另外也有開到凌晨三點多的名店。真的想吃，出門買比叫別人起來煮實在得多。</p></details>
+    <details><summary>這個遊戲免費嗎？要下載嗎？</summary>
+      <p>免費、開源，瀏覽器直接玩，手機和電腦都可以，不用註冊也不用安裝。</p></details>
+    <details><summary>紅燒和清燉差在哪裡？</summary>
+      <p>紅燒用豆瓣醬與醬油久燉，湯濃味重；清燉靠牛骨和白蘿蔔取甜，湯清而回甘。第一次吃建議點半筋半肉，兩種湯頭都試一次再決定站哪一邊。</p></details>
+    <details><summary>「半夜四點牛肉麵」是什麼梗？</summary>
+      <p>這句話最近在台灣網路上被廣泛引用，用來形容「半夜要求另一半起床替自己煮一碗麵」這種不對等的情感索求。這個遊戲把它反過來玩：手機傳來的催促，正確答案是已讀不回；那碗麵，你自己想吃的時候再煮。</p></details>
+    <details><summary>網站會拿到我的位置嗎？</summary>
+      <p>不會。按下「用定位找附近的牛肉麵」時，座標只在你的瀏覽器裡用來組出一個 Google 地圖連結。這是一個沒有後端的靜態網頁，沒有伺服器可以收你的資料。</p></details>
+  </section>
+
+  <section class="block">
+    <div class="plug">
+      <p><strong>這是 SecTools.tw《神奇無用工具集》的一員。</strong>同一批人做的其他東西，也都是一頁式、免費、開了就能用：</p>
+      <ul>
+        <li><a href="https://sectools.tw/tools" target="_blank" rel="noopener">神奇無用工具集總覽</a>——颱風假機率、連假倒數、油價預測全在這頁</li>
+        <li><a href="https://trend.sectools.tw/" target="_blank" rel="noopener">台灣即時熱搜排行榜</a>——下一個梗會從哪裡來</li>
+        <li><a href="https://typhoon.sectools.tw/" target="_blank" rel="noopener">颱風假機率計算器</a>——明天到底要不要上班</li>
+        <li><a href="https://button.sectools.tw/" target="_blank" rel="noopener">沒用按鈕</a>——按下去什麼都不會發生</li>
+      </ul>
     </div>
   </section>
 
-  <!-- 關卡三 -->
-  <section class="scene" id="sc-topping">
-    <div>
-      <p class="stagename">第三步</p>
-      <h2>接住能吃的東西</h2>
-    </div>
-    <div class="field" id="field"></div>
-    <p class="counter" id="tCount">接到 0 · 掉了 0</p>
-    <p class="hint">點食材放進碗裡。別碰不是食物的東西，也別讓東西掉到地上。</p>
-  </section>
+  <footer>
+    <p>半夜四點牛肉麵 · 由 <a href="https://sectools.tw/tools" target="_blank" rel="noopener">SecTools.tw</a> 維護 · 原始碼在 <a href="https://github.com/stwater20" target="_blank" rel="noopener">GitHub</a></p>
+    <p>店家資訊與營業時間僅供參考，請以店家公告為準。本站不隸屬於任何店家或新聞當事人。</p>
+  </footer>
 
-  <!-- 結果 -->
-  <section class="scene" id="sc-result">
-    <svg class="bowlart" viewBox="0 0 190 150" aria-hidden="true">
-      <g fill="none" stroke="#e7f0f4" stroke-width="2" stroke-linecap="round" opacity=".5">
-        <path class="steam" d="M72 34c-7-8 6-12-1-21"/>
-        <path class="steam" d="M95 28c-7-9 6-13-1-22"/>
-        <path class="steam" d="M118 34c-7-8 6-12-1-21"/>
-      </g>
-      <path d="M28 62h134l-13 52a26 26 0 0 1-25 20H66a26 26 0 0 1-25-20z" fill="#e9edef"/>
-      <path d="M36 92h118l-5 22a26 26 0 0 1-25 20H66a26 26 0 0 1-25-20z" fill="#c6382d"/>
-      <ellipse cx="95" cy="62" rx="67" ry="11" fill="#e3a138"/>
-      <g stroke="#f6e3bd" stroke-width="2.4" fill="none" stroke-linecap="round">
-        <path d="M64 60c8-5 14 4 22-1s14 4 22-1"/>
-        <path d="M58 66c8-5 14 4 22-1s14 4 22-1"/>
-      </g>
-      <rect x="104" y="53" width="26" height="11" rx="3" fill="#7d3b26"/>
-      <rect x="112" y="60" width="22" height="9" rx="3" fill="#5f2c1d"/>
-      <g fill="#86be5b"><circle cx="52" cy="60" r="3"/><circle cx="72" cy="55" r="2.6"/><circle cx="88" cy="66" r="2.6"/><circle cx="138" cy="61" r="3"/></g>
-    </svg>
-    <div>
-      <div class="total"><span id="rTotal">0</span><span> / 100</span></div>
-      <p class="title-earned" id="rTitle">—</p>
-    </div>
-    <div class="breakdown">
-      <div>湯<b id="rSoup">0</b></div><div>麵<b id="rNoodle">0</b></div><div>料<b id="rTop">0</b></div>
-    </div>
-    <p class="said" id="rSaid"></p>
-    <div class="actions">
-      <button class="btn" id="againBtn">再煮一碗</button>
-      <button class="btn ghost" id="copyBtn">複製戰績</button>
-    </div>
-  </section>
-
-  <p class="foot" id="foot">按住 = 空白鍵</p>
 </div>
 
-<div class="lids" id="lids">
-  <div class="lid top" id="lidTop"></div>
-  <div class="lid bot" id="lidBot"></div>
-  <p class="wake">撐住</p>
-</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"VideoGame","name":"半夜四點牛肉麵","alternateName":"凌晨四點牛肉麵模擬器","url":"https://stwater20.github.io/beef-noodle-4am/","image":"https://stwater20.github.io/beef-noodle-4am/og.png","description":"凌晨四點的廚房小遊戲：顧火熱湯、撈起三把麵、接住配料，同時撐住眼皮、別吵醒室友，還要對半夜的催促已讀不回。附台北 24 小時與深夜營業牛肉麵名單。","inLanguage":"zh-Hant-TW","genre":["休閒遊戲","模擬"],"applicationCategory":"Game","gamePlatform":"Web browser","operatingSystem":"Any","playMode":"SinglePlayer","isAccessibleForFree":true,"author":{"@type":"Organization","name":"SecTools.tw","url":"https://sectools.tw"},"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"半夜四點真的吃得到牛肉麵嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。台北萬華洛陽街一帶有 24 小時營業的牛肉麵店，另外也有開到凌晨三點多的名店。真的想吃，出門買比叫別人起來煮實在得多。"}},
+{"@type":"Question","name":"這個遊戲免費嗎？要下載嗎？","acceptedAnswer":{"@type":"Answer","text":"免費、開源，瀏覽器直接玩，手機和電腦都可以，不用註冊也不用安裝。"}},
+{"@type":"Question","name":"紅燒和清燉差在哪裡？","acceptedAnswer":{"@type":"Answer","text":"紅燒用豆瓣醬與醬油久燉，湯濃味重；清燉靠牛骨和白蘿蔔取甜，湯清而回甘。第一次吃建議點半筋半肉，兩種湯頭都試一次。"}},
+{"@type":"Question","name":"網站會拿到我的位置嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。座標只在瀏覽器裡用來組出 Google 地圖連結，這是沒有後端的靜態網頁。"}}]}
+]}
+</script>
 
 <script>
 (function(){
@@ -278,108 +393,119 @@ const $ = id => document.getElementById(id);
 const clamp = (v,a,b) => v < a ? a : v > b ? b : v;
 
 const el = {
-  wrap:$('wrap'), door:$('door'), clock:$('clock'),
-  sleepFill:$('sleepFill'), sleepVal:$('sleepVal'),
-  noiseFill:$('noiseFill'), noiseVal:$('noiseVal'),
-  soupZone:$('soupZone'), soupNeedle:$('soupNeedle'), flame:$('flame'),
-  heatFill:$('heatFill'), holdBtn:$('holdBtn'), soupHint:$('soupHint'),
-  nZone:$('nZone'), nMark:$('nMark'), nRounds:$('nRounds'), nHint:$('nHint'), scoopBtn:$('scoopBtn'),
+  clock:$('clock'), tick:$('tickClock'),
+  sleepFill:$('sleepFill'), sleepVal:$('sleepVal'), noiseFill:$('noiseFill'), noiseVal:$('noiseVal'),
+  board:$('board'), needle:$('needle'), flame:$('flame'), heatFill:$('heatFill'),
+  holdBtn:$('holdBtn'), soupHint:$('soupHint'),
+  nZone:$('nZone'), nMark:$('nMark'), dots:$('dots'), nHint:$('nHint'),
   field:$('field'), tCount:$('tCount'),
-  lids:$('lids'), lidTop:$('lidTop'), lidBot:$('lidBot'),
-  foot:$('foot')
+  lids:$('lids'), lidT:$('lidT'), lidB:$('lidB'),
+  phone:$('phone'), phMsg:$('phMsg'), phTime:$('phTime')
 };
-const scenes = {
-  title:$('sc-title'), soup:$('sc-soup'), noodle:$('sc-noodle'),
-  topping:$('sc-topping'), result:$('sc-result')
-};
+const scenes = { title:$('sc-title'), soup:$('sc-soup'), noodle:$('sc-noodle'), topping:$('sc-topping'), result:$('sc-result') };
 
-const GOOD = ['牛腱心','半筋半肉','燙青江菜','蔥花','酸菜','滷蛋'];
-const BAD  = ['洗碗精','蟑螂','涼掉的珍奶','昨天的滷汁'];
+const GOOD = ['牛腱心','半筋半肉','燙青江菜','蔥花','酸菜','滷蛋','牛油辣醬'];
+const BAD  = ['洗碗精','蟑螂','涼掉的珍奶','昨天的滷汁','手機充電線'];
+const NAGS = [
+  '我突然想吃牛肉麵，你來煮','快點啦，我在等','不來就是沒誠意吧',
+  '你這樣要怎麼跟我結婚','你不煮，我找別人煮','這樣是要扣分的',
+  '我不要外送，我要你煮的','別人的女朋友都會欸'
+];
 
-let S = null;
+let S;
 function fresh(){
   return {
     playing:false, ended:false, scene:'title', stage:null,
-    elapsed:0, sleep:0, noise:0,
-    lid:{on:false, p:0}, saves:0,
-    soup:{temp:0, heat:0, holding:false, spill:0, cd:0},
-    noodle:{round:0, x:0, dir:1, speed:.85, zc:.5, zw:.11, results:[], live:false},
-    top:{items:[], spawn:.4, caught:0, missed:0, wrong:0, left:15, id:0},
-    score:{soup:0, noodle:0, top:0}
+    elapsed:0, sleep:0, noise:0, saves:0, ignored:0, replied:0,
+    lid:{on:false,p:0}, nag:{on:false,cd:7,shown:0,timer:0},
+    soup:{temp:0,heat:0,holding:false,spill:0,cd:0},
+    noodle:{round:0,x:0,dir:1,speed:.82,zc:.5,zw:.115,res:[],live:false},
+    top:{items:[],spawn:.4,caught:0,missed:0,wrong:0,left:15,id:0},
+    score:{soup:0,noodle:0,top:0}
   };
 }
-
-function show(name){
-  S.scene = name;
-  for (const k in scenes) scenes[k].classList.toggle('is-on', k === name);
-  el.foot.textContent = name === 'soup' ? '按住 = 空白鍵' :
-    name === 'noodle' ? '撈起來 = 空白鍵' :
-    name === 'topping' ? '點食材' : '按住 = 空白鍵';
+function show(n){
+  S.scene = n;
+  for (const k in scenes) scenes[k].classList.toggle('is-on', k === n);
 }
 
-/* ── 眼皮 ── */
 function lidTick(dt){
   if (!S.lid.on){
     if (S.sleep >= 72){ S.lid.on = true; S.lid.p = 0; el.lids.classList.add('is-on'); }
     return;
   }
   S.lid.p += dt / 2.3;
-  const h = S.lid.p * 52;
-  el.lidTop.style.height = h + 'vh';
-  el.lidBot.style.height = h + 'vh';
-  if (S.lid.p >= 1) gameOver('sleep');
+  const h = S.lid.p * 51;
+  el.lidT.style.height = h + '%'; el.lidB.style.height = h + '%';
+  if (S.lid.p >= 1) over('sleep');
 }
-function wakeUp(){
+function wake(){
   if (!S.lid.on) return true;
   S.lid.on = false; S.lid.p = 0; S.saves++; S.sleep = 16;
   el.lids.classList.remove('is-on');
-  el.lidTop.style.height = '0'; el.lidBot.style.height = '0';
+  el.lidT.style.height = '0'; el.lidB.style.height = '0';
   return false;
 }
 
-/* ── 噪音 ── */
-function addNoise(n){
-  S.noise = clamp(S.noise + n, 0, 100);
-  if (S.noise >= 100) gameOver('noise');
+function nagTick(dt){
+  const n = S.nag;
+  if (n.on){
+    n.timer -= dt;
+    if (n.timer <= 0) ignoreNag(true);
+    return;
+  }
+  n.cd -= dt;
+  if (n.cd <= 0 && n.shown < 4){
+    n.on = true; n.shown++; n.timer = 7;
+    el.phMsg.textContent = NAGS[(Math.random() * NAGS.length) | 0];
+    el.phTime.textContent = el.clock.textContent;
+    el.phone.classList.add('is-on');
+  }
+}
+function hideNag(){
+  S.nag.on = false; S.nag.cd = 9 + Math.random() * 5;
+  el.phone.classList.remove('is-on');
+}
+function ignoreNag(auto){
+  if (!S.nag.on) return;
+  S.ignored++; S.sleep = clamp(S.sleep - 6, 0, 100);
+  hideNag();
+  el.soupHint.textContent = el.nHint.textContent = auto ? '手機自己安靜了。' : '手機蓋起來。繼續煮。';
+}
+function replyNag(){
+  if (!S.nag.on) return;
+  S.replied++; S.sleep = clamp(S.sleep + 17, 0, 100); addNoise(5);
+  hideNag(); S.nag.cd = 4;
+  el.soupHint.textContent = el.nHint.textContent = '你回了。他馬上又傳一句。';
 }
 
-/* ── 關卡一 ── */
-function soupStart(){
-  S.stage = 'soup'; show('soup');
-  el.soupZone.style.bottom = '58%';
-  el.soupZone.style.height = '22%';
+function addNoise(n){
+  S.noise = clamp(S.noise + n, 0, 100);
+  if (S.noise >= 100) over('noise');
 }
+
 function soupTick(dt){
   const s = S.soup;
   s.temp = clamp(s.temp + (s.holding ? 33 : -21) * dt, 0, 100);
   if (s.temp > 58 && s.temp < 80) s.heat = clamp(s.heat + 21 * dt, 0, 100);
   s.cd -= dt;
   if (s.temp > 95 && s.cd <= 0){
-    s.cd = 1.1; s.spill++; s.temp = 66;
-    addNoise(22);
+    s.cd = 1.1; s.spill++; s.temp = 66; addNoise(21);
     el.soupHint.textContent = '湯滾出來了，爐子在叫。';
     if (!S.playing) return;
   }
-  el.soupNeedle.style.bottom = s.temp + '%';
+  el.needle.style.bottom = s.temp + '%';
   el.heatFill.style.width = s.heat + '%';
-  const fh = 6 + (s.holding ? 22 : 0);
-  for (const f of el.flame.children) f.style.height = (fh + Math.random() * 8) + 'px';
-  if (s.heat >= 100){
-    S.score.soup = clamp(100 - s.spill * 16, 0, 100);
-    noodleStart();
-  }
+  const base = 6 + (s.holding ? 21 : 0);
+  for (const f of el.flame.children) f.style.height = (base + Math.random() * 8) + 'px';
+  if (s.heat >= 100){ S.score.soup = clamp(100 - s.spill * 16, 0, 100); startNoodle(); }
 }
 
-/* ── 關卡二 ── */
-function noodleStart(){
-  S.stage = 'noodle'; show('noodle');
-  nextNoodle();
-}
-function nextNoodle(){
+function startNoodle(){ S.stage = 'noodle'; show('noodle'); nextRound(); }
+function nextRound(){
   const n = S.noodle, i = n.round;
-  n.speed = [.82, 1.05, 1.35][i]; n.zw = [.115, .085, .062][i];
-  n.zc = .22 + Math.random() * .56;
-  n.x = Math.random() * .2; n.dir = 1; n.live = true;
+  n.speed = [.82,1.05,1.35][i]; n.zw = [.115,.085,.062][i];
+  n.zc = .22 + Math.random() * .56; n.x = Math.random() * .2; n.dir = 1; n.live = true;
   el.nZone.style.left = ((n.zc - n.zw) * 100) + '%';
   el.nZone.style.width = (n.zw * 200) + '%';
 }
@@ -397,204 +523,188 @@ function scoop(){
   n.live = false;
   const d = Math.abs(n.x - n.zc);
   if (d <= n.zw){
-    const pts = Math.round(100 - (d / n.zw) * 22);
-    n.results.push(pts);
+    n.res.push(Math.round(100 - (d / n.zw) * 22));
     el.nHint.textContent = d < n.zw * .3 ? '完美，麵芯剛斷。' : '剛好，起鍋。';
   } else {
-    n.results.push(Math.max(0, 46 - Math.round((d - n.zw) * 190)));
+    n.res.push(Math.max(0, 46 - Math.round((d - n.zw) * 190)));
     el.nHint.textContent = n.x < n.zc ? '太早了，麵還硬。' : '太晚了，麵爛在鍋裡。';
     addNoise(9);
   }
-  el.nRounds.children[n.round].classList.add('on');
+  el.dots.children[n.round].classList.add('on');
   n.round++;
   if (n.round >= 3){
-    S.score.noodle = Math.round(n.results.reduce((a,b)=>a+b,0) / 3);
-    setTimeout(()=>{ if (S.playing) topStart(); }, 700);
+    S.score.noodle = Math.round(n.res.reduce((a,b) => a + b, 0) / 3);
+    setTimeout(() => { if (S.playing) startTop(); }, 700);
   } else {
-    setTimeout(()=>{ if (S.playing) nextNoodle(); }, 550);
+    setTimeout(() => { if (S.playing) nextRound(); }, 550);
   }
 }
 
-/* ── 關卡三 ── */
-function topStart(){
-  S.stage = 'topping'; show('topping');
-  el.field.innerHTML = '';
-}
-function spawnItem(){
-  const t = S.top;
-  const bad = Math.random() < .3;
-  const name = bad ? BAD[(Math.random()*BAD.length)|0] : GOOD[(Math.random()*GOOD.length)|0];
+function startTop(){ S.stage = 'topping'; show('topping'); el.field.innerHTML = ''; }
+function spawn(){
+  const t = S.top, bad = Math.random() < .3;
   const node = document.createElement('button');
-  node.className = 'item ' + (bad ? 'bad' : 'good');
-  node.textContent = name;
-  node.style.left = (12 + Math.random() * 76) + '%';
+  node.className = 'item' + (bad ? ' bad' : '');
+  node.textContent = bad ? BAD[(Math.random() * BAD.length) | 0] : GOOD[(Math.random() * GOOD.length) | 0];
+  node.style.left = (14 + Math.random() * 72) + '%';
   node.style.top = '-6%';
   const it = { node, bad, y:-6, v:11 + Math.random() * 9, id:++t.id };
-  node.addEventListener('pointerdown', ev => { ev.preventDefault(); grab(it); });
-  el.field.appendChild(node);
-  t.items.push(it);
+  node.addEventListener('pointerdown', e => { e.preventDefault(); grab(it); });
+  el.field.appendChild(node); t.items.push(it);
 }
-function popText(it, txt, color){
+function pop(it, txt, color){
   const p = document.createElement('span');
   p.className = 'pop'; p.textContent = txt; p.style.color = color;
   p.style.left = it.node.style.left; p.style.top = it.y + '%';
-  el.field.appendChild(p);
-  setTimeout(()=>p.remove(), 620);
+  el.field.appendChild(p); setTimeout(() => p.remove(), 620);
 }
-function removeItem(it){
-  it.node.remove();
-  S.top.items = S.top.items.filter(x => x.id !== it.id);
-}
+function kill(it){ it.node.remove(); S.top.items = S.top.items.filter(x => x.id !== it.id); }
+function tally(){ el.tCount.textContent = '接到 ' + S.top.caught + ' · 掉了 ' + S.top.missed; }
 function grab(it){
-  const t = S.top;
-  if (it.bad){ t.wrong++; addNoise(13); popText(it, '不是食物', '#ff6b4a'); }
-  else { t.caught++; popText(it, '+1', '#86be5b'); }
-  removeItem(it);
-  el.tCount.textContent = '接到 ' + t.caught + ' · 掉了 ' + t.missed;
+  if (it.bad){ S.top.wrong++; addNoise(13); pop(it, '不是食物', '#ff6b4a'); }
+  else { S.top.caught++; pop(it, '+1', '#86be5b'); }
+  kill(it); tally();
 }
 function topTick(dt){
   const t = S.top;
-  t.left -= dt;
-  t.spawn -= dt;
-  if (t.spawn <= 0 && t.left > 1){ t.spawn = .46 + Math.random() * .3; spawnItem(); }
+  t.left -= dt; t.spawn -= dt;
+  if (t.spawn <= 0 && t.left > 1){ t.spawn = .46 + Math.random() * .3; spawn(); }
   for (const it of t.items.slice()){
-    it.y += it.v * dt;
-    it.node.style.top = it.y + '%';
-    if (it.y > 104){
-      if (!it.bad){ t.missed++; addNoise(5); }
-      removeItem(it);
-      el.tCount.textContent = '接到 ' + t.caught + ' · 掉了 ' + t.missed;
-    }
+    it.y += it.v * dt; it.node.style.top = it.y + '%';
+    if (it.y > 104){ if (!it.bad){ t.missed++; addNoise(5); } kill(it); tally(); }
   }
   if (t.left <= 0){
     const need = t.caught + t.missed + t.wrong * 2;
-    const ratio = need ? t.caught / need : 0;
-    S.score.top = clamp(Math.round(ratio * 78 + Math.min(t.caught, 11) * 2), 0, 100);
+    S.score.top = clamp(Math.round((need ? t.caught / need : 0) * 78 + Math.min(t.caught, 11) * 2), 0, 100);
     finish();
   }
 }
 
-/* ── 主迴圈 ── */
-let last = 0, raf = null;
+let last = 0;
 function loop(ts){
-  raf = requestAnimationFrame(loop);
+  requestAnimationFrame(loop);
   const dt = last ? Math.min(.05, (ts - last) / 1000) : 0;
   last = ts;
   if (!S.playing) return;
-
   S.elapsed += dt;
-  const m = Math.floor(S.elapsed * 7 / 60);
-  el.clock.firstChild.nodeValue = '04:' + String(m).padStart(2, '0');
-
+  const t = '04:' + String(Math.floor(S.elapsed * 7 / 60)).padStart(2, '0');
+  el.clock.textContent = t; el.tick.textContent = t;
   S.sleep = clamp(S.sleep + 6.4 * dt, 0, 100);
-  lidTick(dt);
-  if (!S.playing) return;
-
+  lidTick(dt); if (!S.playing) return;
+  nagTick(dt); if (!S.playing) return;
   if (S.stage === 'soup') soupTick(dt);
   else if (S.stage === 'noodle') noodleTick(dt);
   else if (S.stage === 'topping') topTick(dt);
-
-  el.sleepFill.style.width = S.sleep + '%';
-  el.sleepVal.textContent = Math.round(S.sleep);
-  el.noiseFill.style.width = S.noise + '%';
-  el.noiseVal.textContent = Math.round(S.noise);
-  el.door.style.opacity = (S.noise / 100 * .85).toFixed(2);
-  el.wrap.style.filter = 'blur(' + (S.sleep > 45 ? ((S.sleep - 45) / 55 * 2.6).toFixed(2) : 0) + 'px)';
+  el.sleepFill.style.width = S.sleep + '%'; el.sleepVal.textContent = Math.round(S.sleep);
+  el.noiseFill.style.width = S.noise + '%'; el.noiseVal.textContent = Math.round(S.noise);
+  el.board.style.filter = S.sleep > 45 ? 'blur(' + ((S.sleep - 45) / 55 * 2.4).toFixed(2) + 'px)' : '';
 }
 
-/* ── 開始 / 結束 ── */
 function start(){
   S = fresh();
-  el.nRounds.querySelectorAll('i').forEach(i => i.classList.remove('on'));
-  el.field.innerHTML = '';
-  el.tCount.textContent = '接到 0 · 掉了 0';
-  el.soupHint.textContent = '把白線壓在綠色區間裡。滾出來會噴、會吵。';
-  el.nHint.textContent = '白線進到琥珀色區間時撈。太早生、太晚爛。';
+  for (const i of el.dots.children) i.classList.remove('on');
+  el.field.innerHTML = ''; tally();
+  el.soupHint.textContent = '白線壓在綠色區間裡。滾出來會噴、會吵。';
+  el.nHint.textContent = '白線進到琥珀色就撈。太早生、太晚爛。';
   el.lids.classList.remove('is-on');
-  el.lidTop.style.height = '0'; el.lidBot.style.height = '0';
-  el.wrap.style.filter = 'blur(0px)';
-  el.door.style.opacity = 0;
-  S.playing = true;
-  soupStart();
+  el.lidT.style.height = '0'; el.lidB.style.height = '0';
+  el.phone.classList.remove('is-on');
+  el.board.style.filter = '';
+  S.playing = true; S.stage = 'soup'; show('soup');
 }
-function stop(){
-  S.playing = false;
-  S.soup.holding = false;
-  el.lids.classList.remove('is-on');
-  el.wrap.style.filter = 'blur(0px)';
-  for (const it of S.top.items.slice()) removeItem(it);
+function halt(){
+  S.playing = false; S.soup.holding = false;
+  el.lids.classList.remove('is-on'); el.phone.classList.remove('is-on');
+  el.board.style.filter = '';
+  for (const it of S.top.items.slice()) kill(it);
 }
-function gameOver(reason){
+function over(why){
   if (S.ended) return;
-  S.ended = true;
-  stop();
-  const t = { total:0, title:'', said:'' };
-  if (reason === 'sleep'){
-    t.title = '你睡著了';
-    t.said = '麵在鍋裡爛成一團，湯燒到剩下鹹味。早上七點你會在椅子上醒來，聞到自己的失敗。';
-  } else {
-    t.title = '室友醒了';
-    t.said = '走廊的燈亮了，門把轉了一下。「你在幹嘛？」——這碗麵從此不屬於你。';
-  }
-  result(0, t.title, t.said, true);
+  S.ended = true; halt();
+  paint(0, why === 'sleep' ? '你睡著了' : '室友醒了',
+    why === 'sleep'
+      ? '麵在鍋裡爛成一團，湯燒到只剩鹹味。早上七點你會在椅子上醒來，聞到自己的失敗。'
+      : '走廊燈亮了，門把轉了一下。「你在幹嘛？」——這碗麵從此不屬於你。', true);
 }
 function finish(){
   if (S.ended) return;
-  S.ended = true;
-  stop();
+  S.ended = true; halt();
   const s = S.score;
-  const total = clamp(Math.round(s.soup * .3 + s.noodle * .4 + s.top * .3 - S.noise * .12), 0, 100);
+  const total = clamp(Math.round(
+    s.soup * .26 + s.noodle * .34 + s.top * .26
+    + Math.min(S.ignored, 4) * 3.5 - S.replied * 4 - S.noise * .1), 0, 100);
   let title, said;
-  if (total >= 92){ title = '深夜牛肉麵之神'; said = '整條巷子沒人知道剛剛發生了什麼。你也不會告訴任何人。'; }
+  if (total >= 92){ title = '深夜牛肉麵之神'; said = '整條巷子沒人知道剛剛發生了什麼。你也不必告訴任何人。'; }
   else if (total >= 78){ title = '巷口老闆會點頭'; said = '湯清、麵挺、料整齊。這種手感通常撐不過第二碗，好好記住今天。'; }
-  else if (total >= 62){ title = '這碗可以'; said = '不完美，但你在四點的廚房裡做出了一碗能吃的東西，這已經超過大部分人。'; }
+  else if (total >= 62){ title = '這碗可以'; said = '不完美，但你在四點的廚房裡做出了一碗能吃的東西，已經超過大部分人。'; }
   else if (total >= 40){ title = '配影集剛好'; said = '麵有點爛、蔥花掉了幾撮。反正燈很暗，看不清楚。'; }
   else { title = '明天記得買泡麵'; said = '你把牛肉麵煮成了一種湯。它有溫度，這是唯一的優點。'; }
-  result(total, title, said, false);
+  if (S.replied >= 2) said += '（你回了 ' + S.replied + ' 次訊息。那些字沒有一句值得你的睡眠。）';
+  else if (S.ignored >= 3) said += '（手機震了 ' + S.ignored + ' 次，你一次都沒回。這碗完全是你自己的。）';
+  paint(total, title, said, false);
 }
-function result(total, title, said, over){
+function paint(total, title, said, dead){
   const s = S.score;
-  $('rTotal').textContent = total;
-  $('rTitle').textContent = title;
-  $('rSaid').textContent = said;
-  $('rSoup').textContent = over ? '—' : s.soup;
-  $('rNoodle').textContent = over ? '—' : s.noodle;
-  $('rTop').textContent = over ? '—' : s.top;
-  window.__share = '04:00 牛肉麵｜' + title + ' ' + total + '/100（湯 ' + s.soup + '、麵 ' + s.noodle + '、料 ' + s.top + '，撐開眼皮 ' + S.saves + ' 次）';
+  $('rTotal').textContent = total; $('rTitle').textContent = title; $('rSaid').textContent = said;
+  $('rSoup').textContent = dead ? '—' : s.soup;
+  $('rNoodle').textContent = dead ? '—' : s.noodle;
+  $('rTop').textContent = dead ? '—' : s.top;
+  $('rIgn').textContent = S.ignored;
+  window.__share = '半夜四點牛肉麵｜' + title + ' ' + total + '/100（湯 ' + s.soup + '、麵 ' + s.noodle
+    + '、料 ' + s.top + '，已讀不回 ' + S.ignored + ' 次）我自己想吃才煮的。';
   show('result');
 }
 
-/* ── 輸入 ── */
 function hold(on){ if (S.playing && S.stage === 'soup') S.soup.holding = on; }
-function primary(){
-  if (!wakeUp()) return;
-  if (S.playing && S.stage === 'noodle') scoop();
-}
 $('startBtn').addEventListener('click', start);
 $('againBtn').addEventListener('click', start);
+$('ignoreBtn').addEventListener('click', () => ignoreNag(false));
+$('replyBtn').addEventListener('click', replyNag);
 $('copyBtn').addEventListener('click', async e => {
-  try { await navigator.clipboard.writeText(window.__share || ''); e.target.textContent = '已複製'; }
+  const text = (window.__share || '') + ' https://stwater20.github.io/beef-noodle-4am/';
+  try { await navigator.clipboard.writeText(text); e.target.textContent = '已複製'; }
   catch { e.target.textContent = '複製失敗，手動選取吧'; }
 });
-el.holdBtn.addEventListener('pointerdown', e => { e.preventDefault(); if (wakeUp()) hold(true); });
-['pointerup','pointercancel','pointerleave'].forEach(k =>
-  el.holdBtn.addEventListener(k, () => hold(false)));
-el.scoopBtn.addEventListener('pointerdown', e => { e.preventDefault(); primary(); });
-el.lids.addEventListener('pointerdown', e => { e.preventDefault(); wakeUp(); });
+el.holdBtn.addEventListener('pointerdown', e => { e.preventDefault(); if (wake()) hold(true); });
+['pointerup','pointercancel','pointerleave'].forEach(k => el.holdBtn.addEventListener(k, () => hold(false)));
+$('scoopBtn').addEventListener('pointerdown', e => { e.preventDefault(); if (wake()) scoop(); });
+el.lids.addEventListener('pointerdown', e => { e.preventDefault(); wake(); });
 window.addEventListener('keydown', e => {
   if (e.code !== 'Space' && e.code !== 'Enter') return;
+  if (document.activeElement && document.activeElement.tagName === 'A') return;
   e.preventDefault();
   if (e.repeat) return;
-  if (!wakeUp()) return;
-  if (!S.playing){ if (S.scene !== 'topping') start(); return; }
+  if (!wake()) return;
+  if (!S.playing){ if (S.scene === 'title' || S.scene === 'result') start(); return; }
   if (S.stage === 'soup') hold(true);
   else if (S.stage === 'noodle') scoop();
 });
 window.addEventListener('keyup', e => { if (e.code === 'Space') hold(false); });
 window.addEventListener('blur', () => hold(false));
 
+$('geoBtn').addEventListener('click', () => {
+  const note = $('geoNote'), btn = $('geoBtn');
+  const fallback = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('牛肉麵');
+  if (!navigator.geolocation){ window.open(fallback, '_blank', 'noopener'); return; }
+  btn.textContent = '正在抓位置…';
+  navigator.geolocation.getCurrentPosition(
+    p => {
+      btn.textContent = '用定位找附近的牛肉麵';
+      const q = encodeURIComponent('牛肉麵');
+      window.open('https://www.google.com/maps/search/' + q + '/@'
+        + p.coords.latitude.toFixed(5) + ',' + p.coords.longitude.toFixed(5) + ',15z', '_blank', 'noopener');
+    },
+    () => {
+      btn.textContent = '用定位找附近的牛肉麵';
+      note.textContent = '拿不到位置——可能是你拒絕了授權。改用這個搜尋：直接開 Google 地圖找牛肉麵。';
+      window.open(fallback, '_blank', 'noopener');
+    },
+    { timeout:8000, maximumAge:600000 }
+  );
+});
+
 S = fresh();
-raf = requestAnimationFrame(loop);
+requestAnimationFrame(loop);
 })();
 </script>
 </body>
