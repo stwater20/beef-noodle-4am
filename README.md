@@ -2,7 +2,7 @@
 
 凌晨四點的廚房小遊戲，加一份「現在還開著的牛肉麵」名單。純靜態單頁，無框架、無後端、無追蹤。
 
-線上玩：https://stwater20.github.io/beef-noodle-4am/
+線上玩：https://beef-noodle-4am.sectools.tw/
 
 ## 玩法
 
@@ -32,7 +32,7 @@
 
 ### 換網址時要改的地方
 
-如果之後掛到自訂網域（例如 `beef-noodle.sectools.tw`），把這幾處的 `https://stwater20.github.io/beef-noodle-4am/` 換掉：
+如果之後掛到自訂網域（例如 `beef-noodle.sectools.tw`），把這幾處的 `https://beef-noodle-4am.sectools.tw/` 換掉：
 
 - `index.html`：`<link rel="canonical">`、`og:url`、`og:image`、`twitter:image`、JSON-LD 的 `url` 與 `image`、複製戰績用的分享網址
 - `robots.txt` 的 Sitemap 行
